@@ -35,6 +35,9 @@ module NavigationHelpers
 
     when /^Cadastro Estudantil$/ then student_session_signup_path
 
+    when /^Sorteio e Gestão do FastPass$/ then fastpass_path
+    when /^Vagas e Cotas FastPass$/ then fastpass_quotas_path
+
     else
       pending "Can't find mapping from \"#{page_alias}\" to a path.\n" +
               "Now, go and add a mapping in #{__FILE__}"

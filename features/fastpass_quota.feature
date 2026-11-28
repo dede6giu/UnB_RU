@@ -1,41 +1,41 @@
-@wip
-Feature: FastPass quotas
-    As an administrator
-    I want to define how many FastPass spots each time frame offers
-    So that the raffle does not give out more passes than the turnstiles can handle
+# language: pt
+Funcionalidade: Cotas do FastPass
+    Como administrador
+    Eu quero definir quantas vagas de FastPass cada janela de horário oferece
+    Para que o sorteio não dê mais passes do que as catracas aguentam
 
-    Background:
-        Given I am logged in as an admin
-        And the FastPass turnstile handles 40 students per 15 minutes
-        And the lunch shift has a time frame from "12:00" to "12:15"
-        And I am on the "Vagas e Cotas FastPass" page
+    Contexto:
+        Dado que estou logado como admin
+        E que a catraca do FastPass atende 40 estudantes a cada 15 minutos
+        E que o turno do almoço tem uma janela de "12:00" até "12:15"
+        E que estou na página "Vagas e Cotas FastPass"
 
-    # Positive Scenarios
-    Scenario: Set the quota of a time frame
-        When I set the quota of the "12:00" to "12:15" time frame to "40"
-        And I click on the apply quotas to the next raffle button
-        Then I should see a quota of "40" passes in the "12:00" to "12:15" time frame
+    # Cenários positivos
+    Cenário: Definir a cota de uma janela
+        Quando defino a cota da janela de "12:00" até "12:15" como "40"
+        E clico no botão de aplicar cotas ao próximo sorteio
+        Então devo ver uma cota de "40" passes na janela de "12:00" até "12:15"
 
-    Scenario: Restore the default quotas
-        Given the "12:00" to "12:15" time frame has a quota of "10" passes
-        When I click on the restore defaults button
-        Then I should see the default quota in the "12:00" to "12:15" time frame
+    Cenário: Voltar às cotas padrão
+        Dado que a janela de "12:00" até "12:15" tem uma cota de "10" passes
+        Quando clico no botão de redefinir padrões
+        Então devo ver a cota padrão na janela de "12:00" até "12:15"
 
-    Scenario: The raffle gives at most the quota
-        Given the "12:00" to "12:15" time frame has a quota of "2" passes
-        And 3 students entered the raffle for the "12:00" to "12:15" time frame
-        When the raffle happens
-        Then 2 students should win a FastPass for the "12:00" to "12:15" time frame
+    Cenário: O sorteio dá no máximo a cota
+        Dado que a janela de "12:00" até "12:15" tem uma cota de "2" passes
+        E que 3 estudantes entraram no sorteio da janela de "12:00" até "12:15"
+        Quando o sorteio acontece
+        Então 2 estudantes devem ganhar um FastPass na janela de "12:00" até "12:15"
 
-    # Negative Scenarios
-    Scenario Outline: Invalid quota
-        When I set the quota of the "12:00" to "12:15" time frame to "<quota>"
-        And I click on the apply quotas to the next raffle button
-        Then I should see an invalid quota message
+    # Cenários negativos
+    Esquema do Cenário: Cota inválida
+        Quando defino a cota da janela de "12:00" até "12:15" como "<cota>"
+        E clico no botão de aplicar cotas ao próximo sorteio
+        Então devo ver uma mensagem de cota inválida
 
-        Examples:
-            | quota | reason                            |
-            | 0     | below one spot                    |
-            | -5    | negative                          |
-            | abc   | not a number                      |
-            | 41    | above the safe turnstile capacity |
+        Exemplos:
+            | cota | motivo                                |
+            | 0    | menos de uma vaga                     |
+            | -5   | negativa                              |
+            | abc  | não é um número                       |
+            | 41   | acima da capacidade segura da catraca |

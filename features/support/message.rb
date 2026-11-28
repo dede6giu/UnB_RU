@@ -55,6 +55,9 @@ module MessageTexts
     when /no global history/
       'Ainda não há histórico de acessos.'
 
+    when /cota inválida/
+      'Cota inválida.'
+
     else
       pending "Can't find mapping from \"#{message_alias}\" to a message.\n" +
             "Now, go and add a mapping in #{__FILE__}"

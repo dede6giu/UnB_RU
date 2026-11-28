@@ -26,6 +26,10 @@ module ButtonPaths
       "Entrar como operador"
     when "login do admin"
       "Entrar como administrador"
+    when "aplicar cotas ao próximo sorteio"
+      "Aplicar Cotas ao Próximo Sorteio"
+    when "redefinir padrões"
+      "Redefinir Padrões"
     else
       pending "Can't find mapping from \"#{button_alias}\" to a path.\n" +
             "Now, go and add a mapping in #{__FILE__}"
