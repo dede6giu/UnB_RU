@@ -5,10 +5,12 @@
 <% path_gestao = /\/admin\/(restaurant|turnstile)/ %>
 <% path_shifts = '/admin/shifts' %>
 <% path_historico = /\/admin\/history/ %>
+<% path_cotas = /\/admin\/fastpass_quotas/ %>
 <% path_about = '/home/about' %>
 <% nav_class_index = (current_uri =~ path_gestao or current_uri =~ path_home) ? nav_active : nav_inactive %>
 <% nav_class_shifts = (current_uri == path_shifts) ? nav_active : nav_inactive %>
 <% nav_class_history = (current_uri =~ path_historico) ? nav_active : nav_inactive %>
+<% nav_class_cotas = (current_uri =~ path_cotas) ? nav_active : nav_inactive %>
 <% nav_class_about = (current_uri == path_about) ? nav_active : nav_inactive %>
 
 <div id="header">
@@ -34,6 +36,9 @@
     </li>
     <li class="nav-item">
       <%= link_to "Histórico Global", global_history_path, class: nav_class_history %>
+    </li>
+    <li class="nav-item">
+      <%= link_to "Vagas e Cotas FastPass", fastpass_quotas_path, class: nav_class_cotas %>
     </li>
     <li class="nav-item">
       <%= link_to 'About', '/', class: nav_class_about %>
