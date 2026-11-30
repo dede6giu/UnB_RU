@@ -9,7 +9,7 @@ Dado(/^(?:que )?(?:eu )?sou um admin$/) do
   expect(page).to have_content('Sucesso na autenticação.')
 end
 
-Given('there is admins') do
+Dado(/^(?:que )?existem admins$/) do
   @password = 'senha123'
   @conta = {
     user: '1000000',
@@ -20,16 +20,16 @@ Given('there is admins') do
   Account.create!(@conta)
 end
 
-Given('I know an admin') do
+Dado(/^(?:que )?(?:eu )?conheço um admin$/) do
   @conta = Account.find_by(role: 'admin')
 end
 
-When('I fill {string} knowingly') do |string|
+Quando(/^(?:eu )?preencho "(.+)" com os dados que conheço$/) do |string|
   valor = string =~ /[-_]user$/ ? @conta[:user] : @password
   fill_in string, with: valor
 end
 
-Then('I should be authenticated') do
+Então(/^(?:eu )?devo estar autenticad[oa]$/) do
   expect(page).to have_content('Sucesso na autenticação.')
 end
 
@@ -38,18 +38,18 @@ Then('I should be newly registered') do
   expect(page).to have_content('Sucesso no cadastro.')
 end
 
-Given('I know all admins') do
+Dado(/^(?:que )?(?:eu )?conheço todos os admins$/) do
   @admins = Account.where(role: 'admin')
 end
 
 # Matrícula com formato válido que não pertence a nenhuma conta criada nos steps acima.
-When('I fill {string} unknowingly') do |string|
+Quando(/^(?:eu )?preencho "(.+)" com dados desconhecidos$/) do |string|
   matricula = string.start_with?('student-') ? '232054321' : '7654321'
   valor = string.end_with?('-user') ? matricula : 'errada99'
   fill_in string, with: valor
 end
 
-Given('there is operators') do
+Dado(/^(?:que )?existem operadores$/) do
   @password = 'senha123'
   @conta = {
     user: '2000000',
@@ -60,15 +60,15 @@ Given('there is operators') do
   Account.create!(@conta)
 end
 
-Given('I know an operator') do
+Dado(/^(?:que )?(?:eu )?conheço um operador$/) do
   @conta = Account.find_by(role: 'operator')
 end
 
-Given('I know all operators') do
+Dado(/^(?:que )?(?:eu )?conheço todos os operadores$/) do
   @operators = Account.where(role: 'operator')
 end
 
-Given('there is students') do
+Dado(/^(?:que )?existem estudantes$/) do
   @password = 'senha123'
   @conta = {
     user: '232012345',
@@ -81,15 +81,15 @@ Given('there is students') do
   Account.find(@conta[:user]).student.update!(balance_cents: @balance)
 end
 
-Given('I know a student') do
+Dado(/^(?:que )?(?:eu )?conheço um estudante$/) do
   @conta = Account.where(role: 'student').first
 end
 
-Then('I should see my balance') do
+Então(/^(?:eu )?devo ver meu saldo$/) do
   expect(page).to have_content("Saldo: R$ 15,50")
 end
 
-Given('I know all students') do
+Dado(/^(?:que )?(?:eu )?conheço todos os estudantes$/) do
   @students = Account.where(role: 'student')
 end
 
