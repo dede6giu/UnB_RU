@@ -33,7 +33,7 @@ Então(/^(?:eu )?devo estar autenticad[oa]$/) do
   expect(page).to have_content('Sucesso na autenticação.')
 end
 
-Then('I should be newly registered') do
+Então(/^(?:eu )?devo estar cadastrad[oa]$/) do
   sleep(1)
   expect(page).to have_content('Sucesso no cadastro.')
 end
@@ -93,6 +93,6 @@ Dado(/^(?:que )?(?:eu )?conheço todos os estudantes$/) do
   @students = Account.where(role: 'student')
 end
 
-Then('I should have no balance') do
+Então(/^(?:eu )?devo estar sem saldo$/) do
   expect(page).to have_content("Saldo: R$ 0,00")
 end

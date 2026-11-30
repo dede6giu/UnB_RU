@@ -38,11 +38,11 @@ module MessageTexts
     when /extrato vazio/
       'Você ainda não tem lançamentos.'
 
-    when /existing student/
+    when /estudante existente/
       'Matrícula já registrada.'
-    when /student name is empty/
+    when /nome do estudante está vazio/
       'Nome não pode ser vazio.'
-    when /too short password/
+    when /senha muito curta/
       'Senha deve ter 8 ou mais caracteres.'
 
     when /acesso liberado/
