@@ -1,22 +1,23 @@
-Feature: Disconnect from a turnstile
-    As an operator
-    I want to be able to disconnect from a turnstile to exchange turnstiles or end my shift
+# language: pt
+Funcionalidade: Desconectar de uma catraca
+    Como um operador
+    Eu desejo desconectar de uma catraca para trocar de catraca ou encerrar meu turno
 
-    Background:
-        Given I am an operator
-        And I have a turnstile
-        And I am on the "Terminal de Validação" page
+    Contexto:
+        Dado que sou um operador
+        E eu tenho uma catraca
+        E que eu estou na página "Terminal de Validação"
 
-    # Positive Scenarios
-    Scenario: Disconnect from my turnstile
-        When I click the disconnect from turnstile button
-        And I confirm
-        Then I should be on the "Configuração de Ponto" page
-        And I should have no turnstile
+    # Cenários Positivos
+    Cenário: Desconectar da catraca
+        Quando eu clico no botão de desconectar da catraca
+        E eu confirmo
+        Então eu devo estar na página de "Configuração de Ponto"
+        E não devo ter uma catraca
 
-    # Negative Scenarios
-    Scenario: Cancel disconnection
-        When I click the disconnect from turnstile button
-        And I cancel
-        Then I should be on the "Terminal de Validação" page
-        And I should have my turnstile
+    # Cenários Negativos
+    Cenário: Cancelar antes de desconectar
+        Quando eu clico no botão de desconectar da catraca
+        E eu cancelo
+        Então eu devo estar na página de "Terminal de Validação"
+        E eu devo ter a minha catraca

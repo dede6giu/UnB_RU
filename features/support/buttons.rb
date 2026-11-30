@@ -8,7 +8,7 @@ module ButtonPaths
       "btn_destroy"
     when "login"
       "Entrar"
-    when "disconnect from turnstile"
+    when "desconectar da catraca"
       "Desconectar do Ponto de Acesso"
     when "confirmar transação"
       "Confirmar"
@@ -26,6 +26,9 @@ module ButtonPaths
       "Entrar como operador"
     when "login do admin"
       "Entrar como administrador"
+    when "iniciar operação"
+      "Iniciar Operação"
+
     else
       pending "Can't find mapping from \"#{button_alias}\" to a path.\n" +
             "Now, go and add a mapping in #{__FILE__}"

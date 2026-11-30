@@ -55,6 +55,13 @@ module MessageTexts
     when /no global history/
       'Ainda não há histórico de acessos.'
 
+    when /escolha uma catraca/
+      "Escolha um ponto de acesso para iniciar a operação."
+    when /catraca inativa/
+      "O ponto de acesso escolhido está inativo."
+    when /catraca já em operação/
+      "O ponto de acesso escolhido já está em operação."
+
     else
       pending "Can't find mapping from \"#{message_alias}\" to a message.\n" +
             "Now, go and add a mapping in #{__FILE__}"
