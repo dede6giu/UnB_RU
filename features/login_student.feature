@@ -1,41 +1,43 @@
-Feature: Login as a Student
-    As a recurring student
-    I wish to login into my account to see balance, extract, and enter the restaurant.
+# language: pt
+Funcionalidade: Login como estudante
+    Como um estudante frequente
+    Eu quero entrar na minha conta
+    Para que eu possa ver meu saldo e meu extrato e entrar no restaurante
 
-    Background:
-        Given there is students
-        And I am on the "Autenticação do Estudante" page
+    Contexto:
+        Dado que existem estudantes
+        E que estou na página "Autenticação do Estudante"
 
-    # Positive Scenarios
-    Scenario: Correctly enter in an existing account
-        Given I know a student
-        When I fill "student-user" knowingly
-        And I fill "student-pass" knowingly
-        And I click on the login button
-        Then I should be authenticated
-        And I should be on the "Portal do Estudante" page
-        And I should see my balance
+    # Cenários positivos
+    Cenário: Entrar corretamente em uma conta existente
+        Dado que conheço um estudante
+        Quando preencho "student-user" com os dados que conheço
+        E preencho "student-pass" com os dados que conheço
+        E clico no botão de login
+        Então devo estar autenticado
+        E devo estar na página "Portal do Estudante"
+        E devo ver meu saldo
 
-    # Negative tests
-    Scenario: Invalid student ID
-        When I fill "student-user" incorrectly
-        And I fill "student-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação do Estudante" page
-        And I should see an invalid student id message
+    # Cenários negativos
+    Cenário: Matrícula de estudante inválida
+        Quando preencho "student-user" incorretamente
+        E preencho "student-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Estudante"
+        E devo ver uma mensagem de matrícula inválida
 
-    Scenario: Incorrect password
-        Given I know a student
-        When I fill "student-user" knowingly
-        And I fill "student-pass" unknowingly
-        And I click on the login button
-        Then I should be on the "Autenticação do Estudante" page
-        And I should see an incorrect credentials message
+    Cenário: Senha incorreta
+        Dado que conheço um estudante
+        Quando preencho "student-user" com os dados que conheço
+        E preencho "student-pass" com dados desconhecidos
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Estudante"
+        E devo ver uma mensagem de credenciais incorretas
 
-    Scenario: Non-existing student ID
-        Given I know all students
-        When I fill "student-user" unknowingly
-        And I fill "student-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação do Estudante" page
-        And I should see an incorrect credentials message
+    Cenário: Matrícula de estudante inexistente
+        Dado que conheço todos os estudantes
+        Quando preencho "student-user" com dados desconhecidos
+        E preencho "student-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Estudante"
+        E devo ver uma mensagem de credenciais incorretas

@@ -1,40 +1,42 @@
-Feature: Login as an operator
-    As an operator
-    I want to login to my account so I can operate a turnstile
+# language: pt
+Funcionalidade: Login como operador
+    Como um operador
+    Eu quero entrar na minha conta
+    Para que eu possa operar as catracas
 
-    Background:
-        Given there is operators
-        And I am on the "Autenticação do Operador" page
+    Contexto:
+        Dado que existem operadores
+        E que estou na página "Autenticação do Operador"
 
-    # Positive scenario
-    Scenario: Valid operator login
-        Given I know an operator
-        When I fill "operator-user" knowingly
-        And I fill "operator-pass" knowingly
-        And I click on the login button
-        Then I should be authenticated
-        And I should be on the "Configuração de Ponto" page
+    # Cenários positivos
+    Cenário: Login de operador válido
+        Dado que conheço um operador
+        Quando preencho "operator-user" com os dados que conheço
+        E preencho "operator-pass" com os dados que conheço
+        E clico no botão de login
+        Então devo estar autenticado
+        E devo estar na página "Configuração de Ponto"
 
-    # Negative scenario
-    Scenario: Invalid operator ID
-        When I fill "operator-user" incorrectly
-        And I fill "operator-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação do Operador" page
-        And I should see an invalid operator id message
+    # Cenários negativos
+    Cenário: Matrícula de operador inválida
+        Quando preencho "operator-user" incorretamente
+        E preencho "operator-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Operador"
+        E devo ver uma mensagem de matrícula inválida
 
-    Scenario: Incorrect password
-        Given I know an operator
-        When I fill "operator-user" knowingly
-        And I fill "operator-pass" unknowingly
-        And I click on the login button
-        Then I should be on the "Autenticação do Operador" page
-        And I should see an incorrect credentials message
+    Cenário: Senha incorreta
+        Dado que conheço um operador
+        Quando preencho "operator-user" corretamente
+        E preencho "operator-pass" incorretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Operador"
+        E devo ver uma mensagem de credenciais incorretas
 
-    Scenario: Non-existing operator ID
-        Given I know all operators
-        When I fill "operator-user" unknowingly
-        And I fill "operator-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação do Operador" page
-        And I should see an incorrect credentials message
+    Cenário: Matrícula de operador inexistente
+        Dado que conheço todos os operadores
+        Quando preencho "operator-user" com dados desconhecidos
+        E preencho "operator-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação do Operador"
+        E devo ver uma mensagem de credenciais incorretas
