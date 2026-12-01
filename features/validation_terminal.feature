@@ -6,7 +6,7 @@ Funcionalidade: Terminal de Validação
 
     Contexto:
         Dado que sou um operador
-        E que tenho uma catraca
+        E que eu tenho uma catraca
         E que estou na página "Terminal de Validação"
 
     # Cenários positivos
