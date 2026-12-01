@@ -1,46 +1,47 @@
-Feature: Export the global report as PDF
-    As an admin
-    I want to export the global operation report as a PDF
-    So that I can use it in internal audits
+# language: pt
+Funcionalidade: Exportar o relatório global em PDF
+    Como um administrador
+    Eu quero exportar o relatório global de operação em PDF
+    Para que eu possa usá-lo em auditorias internas
 
-    Background:
-        Given I am an admin
-        And I am on the "Relatório Global de Operação" page
+    Contexto:
+        Dado que sou um admin
+        E que estou na página "Relatório Global de Operação"
 
-    # Positive Scenarios
-    Scenario: Download Relatório Global de Operação
-        Given there is global history
-        When I click the export PDF button
-        Then a PDF file for the global history downloads
+    # Cenários positivos
+    Cenário: Baixar Relatório Global de Operação
+        Dado que existe histórico global
+        Quando clico no botão de exportar PDF
+        Então um PDF do histórico global é baixado
 
-    Scenario Outline: The PDF follows the restaurant filter
-        Given there is access history in the restaurants "<filtered>" and "<unfiltered>"
-        When I filter by restaurant "<filtered>"
-        And I click the export PDF button
-        Then a PDF file for the global history downloads
-        And the PDF should only contain entries for the restaurant "<filtered>"
+    Esquema do Cenário: O PDF segue o filtro por restaurante
+        Dado que existe histórico de acessos nos restaurantes "<filtrado>" e "<nao_filtrado>"
+        Quando filtro pelo restaurante "<filtrado>"
+        E clico no botão de exportar PDF
+        Então um PDF do histórico global é baixado
+        E o PDF deve conter apenas entradas do restaurante "<filtrado>"
 
-        Examples:
-        | filtered | unfiltered |
-        | Gama     | Darcy      |
-        | Careca   | Executivo  |
-        | R1       | R2         |
+        Exemplos:
+        | filtrado | nao_filtrado |
+        | Gama     | Darcy        |
+        | Careca   | Executivo    |
+        | R1       | R2           |
 
-    Scenario: The PDF follows the date filter
-        Given there is global history
-        And there is global history today
-        When I filter by today
-        And I click the export PDF button
-        Then a PDF file for the global history downloads
-        And the PDF should show the filter by date today
+    Cenário: O PDF segue o filtro por data
+        Dado que existe histórico global
+        E que existe histórico global hoje
+        Quando filtro por hoje
+        E clico no botão de exportar PDF
+        Então um PDF do histórico global é baixado
+        E o PDF deve mostrar o filtro por data de hoje
 
-    # Negative Scenarios
-    Scenario: Try to export with no associated data
-        When I click on the export extract button
-        Then I should see a no global history message
+    # Cenários negativos
+    Cenário: Tentar exportar sem dados associados
+        Quando clico no botão de exportar PDF
+        Então devo ver uma mensagem de histórico global vazio
 
-    Scenario: Filter with no results
-        Given there is access history in the restaurant "<r1>"
-        When I filter by restaurant "<r2>"
-        And I click the export PDF button
-        Then I should see a no global history message
+    Cenário: Filtrar sem resultados
+        Dado que existe histórico de acessos no restaurante "<r1>"
+        Quando filtro pelo restaurante "<r2>"
+        E clico no botão de exportar PDF
+        Então devo ver uma mensagem de histórico global vazio
