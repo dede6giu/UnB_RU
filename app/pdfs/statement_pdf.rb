@@ -55,9 +55,17 @@ class StatementPdf
   def write_header(pdf)
     pdf.text "Extrato e Histórico de Refeições", size: 18, style: :bold
     pdf.text "#{@student.account.name} · matrícula #{@student.user}"
-    pdf.text "Período: #{period_label(@period)} · Tipo: #{type_label(@type)} · Restaurante: #{restaurant_label(@restaurant)}"
+    pdf.text filters_line
     pdf.text "Exportado em #{Time.current.strftime('%d/%m/%Y %H:%M')}", size: 9
     pdf.move_down 12
+  end
+
+  ##
+  # Linha do cabeçalho com os filtros usados: período, tipo e restaurante.
+  #
+  # Não recebe argumentos. Retorna o texto da linha; sem efeitos colaterais.
+  def filters_line
+    "Período: #{period_label(@period)} · Tipo: #{type_label(@type)} · Restaurante: #{restaurant_label(@restaurant)}"
   end
 
   ##
