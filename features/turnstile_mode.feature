@@ -1,29 +1,30 @@
+# language: pt
 @wip
-Feature: Turnstile mode
-    As an operator
-    I want to switch my turnstile between common mode and FastPass exclusive mode
-    So that the express corridor only lets FastPass students in when needed
+Funcionalidade: Modo da catraca
+    Como operador
+    Eu quero alternar a minha catraca entre o modo comum e o modo exclusivo FastPass
+    Para que o corredor expresso só deixe entrar estudantes com FastPass quando for preciso
 
-    Background:
-        Given there are restaurants with turnstiles
-        And I am an operator
-        And I have a turnstile
-        And I am on the "Terminal de Validação" page
+    Contexto:
+        Dado que existem restaurantes com catracas
+        E que sou um operador
+        E que eu tenho uma catraca
+        E que estou na página "Terminal de Validação"
 
-    # Positive Scenarios
-    Scenario: Switch to FastPass mode
-        Given the current meal has FastPass time frames
-        When I click the FastPass mode button
-        Then my turnstile should be in FastPass mode
+    # Cenários positivos
+    Cenário: Mudar para o modo FastPass
+        Dado que a refeição atual tem janelas de FastPass
+        Quando clico no botão de modo FastPass
+        Então a minha catraca deve estar no modo FastPass
 
-    Scenario: Switch back to common mode
-        Given my turnstile is in FastPass mode
-        When I click the common mode button
-        Then my turnstile should be in operating mode
+    Cenário: Voltar para o modo comum
+        Dado que a minha catraca está no modo FastPass
+        Quando clico no botão de modo comum
+        Então a minha catraca deve estar no modo Operando
 
-    # Negative Scenarios
-    Scenario: FastPass exclusive mode in a meal without FastPass
-        Given the current meal has no FastPass time frames
-        When I click the FastPass mode button
-        Then I should see a no FastPass for this meal message
-        And my turnstile should be in operating mode
+    # Cenários negativos
+    Cenário: Modo exclusivo FastPass numa refeição sem FastPass
+        Dado que a refeição atual não tem janelas de FastPass
+        Quando clico no botão de modo FastPass
+        Então devo ver uma mensagem de refeição sem FastPass
+        E a minha catraca deve estar no modo Operando
