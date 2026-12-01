@@ -6,10 +6,6 @@ Então(/^eu devo ver o novo restaurante$/) do
     Restaurant.all.where(name: value_name, campus: value_campus).empty?
 end
 
-Then(/^operators should see the restaurant's new "(.+)" on the "Configuração de Ponto" page$/) do |form_label|
-  pending
-end
-
 Given(/^que o restaurante que conheço tem uma catraca em estado (.*)$/) do |status|
   r_id = @memory_know[:restaurant].id
   Turnstile.create!(name: valid_value("turnstile_name"),

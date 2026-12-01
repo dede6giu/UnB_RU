@@ -88,13 +88,6 @@ Quando(/^do dropdown "(.*)" (?:eu )?escolho o valor d[oa] (.*) que conheço$/) d
   select known_value, from: form_label
 end
 
-When(/^I fill (?:in )?"(.+)" avoiding a known (.+)$/) do |form_label, model_name|
-  @form_fill = if @form_fill == nil then {} else @form_fill end
-  fill_value = valid_value(form_label, avoid=[ known_value ])
-  @form_fill[form_label.intern] = fill_value
-  fill_in form_label, with: fill_value
-end
-
 Quando(/^(?:eu )?preencho "(.+)" evitando tod[oa]s (?:[oa]s )?(.+)$/) do |form_label, model_name|
   @form_fill = if @form_fill == nil then {} else @form_fill end
   known_values = get_all_parameter_values(model_name, form_label)
@@ -147,9 +140,7 @@ Então(/^(?:eu )?devo estar na página (?:d[eoa] )?"(.+)"$/) do |page_alias|
 end
 
 Então(/^(?:eu )?devo ver uma mensagem (?:d[eao] )?(.*)$/) do |message_alias|
-  # sleep(0.5)
-  # expect(page).to have_content(message_kind(message_alias))
-  assert page.has_content?(message_kind(message_alias))
+  expect(page).to have_content(message_kind(message_alias))
 end
 
 Então(/^(?:eu )?devo ver [oa] nov[oa] "(.+)"$/) do |form_label|
@@ -170,8 +161,4 @@ Então(/^(?:eu )?não devo ver [oa] (.*) que conheço$/) do |model_name|
   rescue Capybara::ElementNotFound
     next
   end
-  # model_params = list_parameter_names(model_name)
-  # model_params.each do |p|
-  #   assert expect(page).not_to have_content(@memory_know[internal_name(model_name)].send(p))
-  # end
 end

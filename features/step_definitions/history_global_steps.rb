@@ -1,8 +1,3 @@
-# Alias mantido para as features que ainda não foram traduzidas.
-Given('there are restaurants with turnstiles') do
-  step 'que existem restaurantes com catracas'
-end
-
 Dado(/^(?:que )?existe histórico global$/) do
   unless Restaurant.exists?(name: "RU Gama", campus: "Gama")
     outro = Restaurant.create!(name: "RU Gama", campus: "Gama")
@@ -31,11 +26,6 @@ Dado(/^(?:que )?existe histórico global$/) do
   visit global_history_path
 end
 
-# Alias mantido para as features que ainda não foram traduzidas.
-Given('there is global history') do
-  step 'que existe histórico global'
-end
-
 Dado(/^(?:que )?(?:eu )?conheço uma catraca do restaurante que conheço$/) do
   @memory_know ||= {}
   @memory_know[:turnstile] = @memory_know[:restaurant].turnstiles.first
@@ -57,11 +47,6 @@ Então(/^(?:eu )?devo ver os acessos mais recentes primeiro$/) do
   esperados = Access.newest_first.pluck(:id).map { |id| "access_#{id}" }
   encontrados = all('tbody tr').map { |linha| linha[:id] }
   expect(encontrados).to eq(esperados)
-end
-
-# Alias mantido para a feature @wip que ainda não foi traduzida.
-Then('I should see newest access first') do
-  step 'devo ver os acessos mais recentes primeiro'
 end
 
 Então(/^(?:eu )?devo ver apenas as entradas do restaurante que conheço$/) do
