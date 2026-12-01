@@ -24,9 +24,9 @@ module MessageTexts
     when /turno inválido/
       "Horário inválido. Verifique os horários e evite sobreposição entre turnos."
 
-    when /incorrect credentials/
+    when /credenciais incorretas|incorrect credentials/
       'Matrícula ou senha incorretas.'
-    when /invalid (admin|operator|student) id/
+    when /matrícula inválida|invalid (admin|operator|student) id/
       'Matrícula inválida.'
 
     when /recarga realizada/
@@ -38,11 +38,11 @@ module MessageTexts
     when /extrato vazio/
       'Você ainda não tem lançamentos.'
 
-    when /existing student/
+    when /estudante existente/
       'Matrícula já registrada.'
-    when /student name is empty/
+    when /nome do estudante está vazio/
       'Nome não pode ser vazio.'
-    when /too short password/
+    when /senha muito curta/
       'Senha deve ter 8 ou mais caracteres.'
 
     when /acesso liberado/
@@ -57,6 +57,13 @@ module MessageTexts
 
     when /cota inválida/
       'Cota inválida.'
+
+    when /escolha uma catraca/
+      "Escolha um ponto de acesso para iniciar a operação."
+    when /catraca inativa/
+      "O ponto de acesso escolhido está inativo."
+    when /catraca já em operação/
+      "O ponto de acesso escolhido já está em operação."
 
     else
       pending "Can't find mapping from \"#{message_alias}\" to a message.\n" +

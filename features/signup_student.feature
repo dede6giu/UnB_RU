@@ -1,39 +1,41 @@
-Feature: Student Account Creation
-    As a new student
-    I want to use my ID to create an account on the system, so I can have access to the restaurant.
+# language: pt
+Funcionalidade: Cadastro de estudante
+    Como um estudante novo
+    Eu quero usar a minha matrícula para criar uma conta no sistema
+    Para que eu possa ter acesso ao restaurante
 
-    Background:
-        Given I am on the "Cadastro Estudantil" page
+    Contexto:
+        Dado que estou na página "Cadastro Estudantil"
 
-    # Positive tests
-    Scenario: Correctly register a brand account
-        When I fill "student_user" correctly
-        And I fill "student_name" correctly
-        And I fill "student_password" correctly
-        And I click on the register button
-        Then I should be newly registered
-        And I should be on the "Portal do Estudante" page
-        And I should have no balance
+    # Cenários positivos
+    Cenário: Cadastrar corretamente uma conta nova
+        Quando preencho "student_user" corretamente
+        E preencho "student_name" corretamente
+        E preencho "student_password" corretamente
+        E clico no botão de registrar
+        Então devo estar cadastrado
+        E devo estar na página "Portal do Estudante"
+        E devo estar sem saldo
 
-    # Negative tests
-    Scenario: Account already exists
-        Given there is students
-        And I know a student
-        When I fill "student_user" knowingly
-        And I fill "student_name" correctly
-        And I fill "student_password" correctly
-        And I click on the register button
-        Then I should see an existing student message
+    # Cenários negativos
+    Cenário: Conta já existente
+        Dado que existem estudantes
+        E que conheço um estudante
+        Quando preencho "student_user" com os dados que conheço
+        E preencho "student_name" corretamente
+        E preencho "student_password" corretamente
+        E clico no botão de registrar
+        Então devo ver uma mensagem de estudante existente
 
-    Scenario Outline: Invalid data input
-        When I fill "<correct1>" correctly
-        And I fill "<correct2>" correctly
-        And I fill "<incorrect>" incorrectly
-        And I click on the register button
-        Then I should see an <message> message
+    Esquema do Cenário: Dados inválidos
+        Quando preencho "<correto1>" corretamente
+        E preencho "<correto2>" corretamente
+        E preencho "<incorreto>" incorretamente
+        E clico no botão de registrar
+        Então devo ver uma mensagem de <mensagem>
 
-        Examples:
-        | correct1     | correct2         | incorrect        | message               |
-        | student_user | student_name     | student_password | too short password    |
-        | student_user | student_password | student_name     | student name is empty |
-        | student_name | student_password | student_user     | invalid student id    |
+        Exemplos:
+        | correto1     | correto2         | incorreto        | mensagem                     |
+        | student_user | student_name     | student_password | senha muito curta            |
+        | student_user | student_password | student_name     | nome do estudante está vazio |
+        | student_name | student_password | student_user     | matrícula inválida           |
