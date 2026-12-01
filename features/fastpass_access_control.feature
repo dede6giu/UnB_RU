@@ -1,58 +1,59 @@
+# language: pt
 @wip
-Feature: Strict FastPass validation
-    As the control application
-    I want to check if a FastPass student arrived within their time window
-    So that I only allow entry and debit the balance at the right time
+Funcionalidade: Validação rigorosa de FastPass
+    Como aplicação de controle
+    Quero verificar se um aluno com FastPass chegou dentro do seu intervalo de tempo
+    Para que eu possa permitir a entrada e debitar o saldo apenas no momento correto
 
-    Background:
-        Given the turnstile is in FastPass mode
-        And the admin set the FastPass early release to "2" minutes
-        And the admin set the FastPass delay tolerance to "3" minutes
-        And the student "Anna" was drawn for the "12:15" to "12:30" window
-        And the student "Anna" has "13.50" in credit
+    Contexto:
+        Dado que a catraca está no modo FastPass
+        E o administrador definiu a liberação antecipada do FastPass para "2" minutos
+        E o administrador definiu a tolerância de atraso do FastPass para "3" minutos
+        E a aluna "Anna" foi designada para o intervalo das "12:15" às "12:30"
+        E a aluna "Anna" possui "13,50" de crédito
 
-    # Positive Scenarios
-    Scenario: Student arrives within the time window
-        When the student "Anna" scans her QR Code at "12:20"
-        Then the turnstile should allow entry
-        And the student "Anna" should have "9.00" in credit
+    # Cenários Positivos
+    Cenário: Aluna chega dentro do intervalo de tempo
+        Quando a aluna "Anna" escaneia seu QR Code às "12:20"
+        Então a catraca deve permitir a entrada
+        E a aluna "Anna" deve ficar com "9,00" de crédito
 
-    Scenario: Student arrives during the early release
-        When the student "Anna" scans her QR Code at "12:13"
-        Then the turnstile should allow entry
+    Cenário: Aluna chega durante o período de liberação antecipada
+        Quando a aluna "Anna" escaneia seu QR Code às "12:13"
+        Então a catraca deve permitir a entrada
 
-    Scenario: Student arrives late within the delay tolerance
-        Given the admin turned the FastPass delay tolerance on
-        When the student "Anna" scans her QR Code at "12:33"
-        Then the turnstile should allow entry
+    Cenário: Aluna chega atrasada, mas dentro da tolerância de atraso
+        Dado que o administrador ativou a tolerância de atraso do FastPass
+        Quando a aluna "Anna" escaneia seu QR Code às "12:33"
+        Então a catraca deve permitir a entrada
 
-    # Negative Scenarios
-    Scenario: Student arrives after the time window
-        When the student "Anna" scans her QR Code at "12:36"
-        Then the turnstile should block entry
-        And I should see the outside time window message
-        And the student "Anna" should have "13.50" in credit
+    # Cenários Negativos
+    Cenário: Aluna chega após o intervalo de tempo
+        Quando a aluna "Anna" escaneia seu QR Code às "12:36"
+        Então a catraca deve bloquear a entrada
+        E devo ver a mensagem de "fora do intervalo de tempo"
+        E a aluna "Anna" deve continuar com "13,50" de crédito
 
-    Scenario: Student arrives before the time window
-        When the student "Anna" scans her QR Code at "12:00"
-        Then the turnstile should block entry
-        And I should see the outside time window message
-        And the student "Anna" should have "13.50" in credit
+    Cenário: Aluna chega antes do intervalo de tempo
+        Quando a aluna "Anna" escaneia seu QR Code às "12:00"
+        Então a catraca deve bloquear a entrada
+        E devo ver a mensagem de "fora do intervalo de tempo"
+        E a aluna "Anna" deve continuar com "13,50" de crédito
 
-    Scenario: Student arrives late with the delay tolerance turned off
-        Given the admin turned the FastPass delay tolerance off
-        When the student "Anna" scans her QR Code at "12:33"
-        Then the turnstile should block entry
-        And I should see the outside time window message
+    Cenário: Aluna chega atrasada com a tolerância de atraso desativada
+        Dado que o administrador desativou a tolerância de atraso do FastPass
+        Quando a aluna "Anna" escaneia seu QR Code às "12:33"
+        Então a catraca deve bloquear a entrada
+        E devo ver a mensagem de "fora do intervalo de tempo"
 
-    Scenario: Student without a FastPass
-        Given the student "Bruno" was not drawn
-        When the student "Bruno" scans the QR Code at "12:20"
-        Then the turnstile should block entry
-        And I should see the no FastPass message
+    Cenário: Aluno sem FastPass
+        Dado que o aluno "Bruno" não foi sorteado
+        Quando o aluno "Bruno" escaneia o QR Code às "12:20"
+        Então a catraca deve bloquear a entrada
+        E devo ver a mensagem de ausência de FastPass
 
-    Scenario: FastPass student without enough balance
-        Given the student "Anna" has "0.00" in credit
-        When the student "Anna" scans her QR Code at "12:20"
-        Then the turnstile should block entry
-        And I should see the not enough balance message
+    Cenário: Aluno com FastPass, mas sem saldo suficiente
+        Dado que a aluna "Anna" possui "0,00" de crédito
+        Quando a aluna "Anna" escaneia seu QR Code às "12:20"
+        Então a catraca deve bloquear a entrada
+        E devo ver a mensagem de saldo insuficiente
