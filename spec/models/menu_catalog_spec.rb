@@ -16,6 +16,7 @@ RSpec.describe MenuCatalog do
   end
 
   describe "#menus_for" do
+    let(:catalog_sem_jantar) { MenuCatalog.new(path: file_fixture("cardapio_sem_jantar.json")) }
     it "devolve o cardápio do almoço" do
       weekday_index = 1 # segunda-feira
       expect(catalog.menus_for(weekday_index)[1][:key]).to eq("almoco")
@@ -33,6 +34,11 @@ RSpec.describe MenuCatalog do
     it "dia não existente, devolve erro" do
       weekday_index = 7
       expect { catalog.menus_for(weekday_index) }.to raise_error(IndexError)
+    end
+    it "dia existente, mas sem jantar, devolve só café da manhã e almoço" do
+      weekday_index = 1 # segunda-feira
+      menus = catalog_sem_jantar.menus_for(weekday_index)
+      expect(menus.map { |m| m[:key] }).to eq(%w[cafe_da_manha almoco])
     end
   end
 
@@ -60,6 +66,15 @@ RSpec.describe MenuCatalog do
   describe "#weekdays" do
     it "devolve os dias da semana" do
       expect(catalog.weekdays).to eq(%w[Domingo Segunda-feira Terça-feira Quarta-feira Quinta-feira Sexta-feira Sábado])
+    end
+  end
+
+  describe "#initialize" do
+    it "deve levantar erro se o JSON for inválido" do
+      expect { MenuCatalog.new(path: file_fixture("cardapio_invalido.json")) }.to raise_error(JSON::ParserError)
+    end
+    it "arquivo inexistente, deve levantar erro" do
+      expect { MenuCatalog.new(path: "cardapio_inexistente.json") }.to raise_error(Errno::ENOENT)
     end
   end
 end
