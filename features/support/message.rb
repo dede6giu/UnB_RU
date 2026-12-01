@@ -52,7 +52,7 @@ module MessageTexts
     when /matrícula não cadastrada/
       'Matrícula não cadastrada'
 
-    when /no global history/
+    when /histórico global vazio|no global history/
       'Ainda não há histórico de acessos.'
 
     when /escolha uma catraca/

@@ -1,4 +1,9 @@
-Given('there is global history') do
+# Alias mantido para as features que ainda não foram traduzidas.
+Given('there are restaurants with turnstiles') do
+  step 'que existem restaurantes com catracas'
+end
+
+Dado(/^(?:que )?existe histórico global$/) do
   unless Restaurant.exists?(name: "RU Gama", campus: "Gama")
     outro = Restaurant.create!(name: "RU Gama", campus: "Gama")
     outro.turnstiles.create!(name: "T1", operation: "Ativa")
@@ -26,37 +31,47 @@ Given('there is global history') do
   visit global_history_path
 end
 
-Given('I know a turnstile of the restaurant I know') do
+# Alias mantido para as features que ainda não foram traduzidas.
+Given('there is global history') do
+  step 'que existe histórico global'
+end
+
+Dado(/^(?:que )?(?:eu )?conheço uma catraca do restaurante que conheço$/) do
   @memory_know ||= {}
   @memory_know[:turnstile] = @memory_know[:restaurant].turnstiles.first
 end
 
-When('I filter by the restaurant I know') do
+Quando(/^(?:eu )?filtro pelo restaurante que conheço$/) do
   restaurante = @memory_know[:restaurant]
   find('#restaurant_id').find("option[value='#{restaurante.id}']").select_option
   click_button 'Filtrar'
 end
 
-When('I filter by the turnstile I know') do
+Quando(/^(?:eu )?filtro pela catraca que conheço$/) do
   catraca = @memory_know[:turnstile]
   find('#turnstile_id').find("option[value='#{catraca.id}']").select_option
   click_button 'Filtrar'
 end
 
-Then('I should see newest access first') do
+Então(/^(?:eu )?devo ver os acessos mais recentes primeiro$/) do
   esperados = Access.newest_first.pluck(:id).map { |id| "access_#{id}" }
   encontrados = all('tbody tr').map { |linha| linha[:id] }
   expect(encontrados).to eq(esperados)
 end
 
-Then('I should see only the entires of the restaurant I know') do
+# Alias mantido para a feature @wip que ainda não foi traduzida.
+Then('I should see newest access first') do
+  step 'devo ver os acessos mais recentes primeiro'
+end
+
+Então(/^(?:eu )?devo ver apenas as entradas do restaurante que conheço$/) do
   restaurante = @memory_know[:restaurant]
   esperados = Access.for_restaurant(restaurante.id).newest_first.pluck(:id).map { |id| "access_#{id}" }
   encontrados = all('tbody tr').map { |linha| linha[:id] }
   expect(encontrados).to match_array(esperados)
 end
 
-Then('I should see only the entires of the turnstile I know') do
+Então(/^(?:eu )?devo ver apenas as entradas da catraca que conheço$/) do
   catraca = @memory_know[:turnstile]
   esperados = Access.for_turnstile(catraca.id).newest_first.pluck(:id).map { |id| "access_#{id}" }
   encontrados = all('tbody tr').map { |linha| linha[:id] }
