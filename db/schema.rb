@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_193830) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_120000) do
   create_table "accesses", force: :cascade do |t|
     t.string "student_id"
     t.string "registration", null: false
@@ -41,6 +41,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_193830) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "status", default: "enrolled", null: false
+    t.integer "restaurant_id"
+    t.date "date"
+    t.string "qr_code"
+    t.index ["qr_code"], name: "index_fast_pass_enrollments_on_qr_code", unique: true
+    t.index ["restaurant_id"], name: "index_fast_pass_enrollments_on_restaurant_id"
     t.index ["student_id", "timeframe_id"], name: "index_fast_pass_enrollments_on_student_id_and_timeframe_id", unique: true
     t.index ["timeframe_id"], name: "index_fast_pass_enrollments_on_timeframe_id"
   end
@@ -54,6 +59,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_193830) do
     t.datetime "updated_at", null: false
     t.integer "default_quota", default: 30, null: false
     t.index ["singleton"], name: "index_fast_pass_settings_on_singleton", unique: true
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.integer "fast_pass_enrollment_id", null: false
+    t.string "message", null: false
+    t.datetime "sent_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["fast_pass_enrollment_id"], name: "index_notifications_on_fast_pass_enrollment_id"
   end
 
   create_table "restaurants", force: :cascade do |t|
@@ -120,8 +134,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_193830) do
   add_foreign_key "accesses", "shifts"
   add_foreign_key "accesses", "students", primary_key: "user"
   add_foreign_key "accesses", "turnstiles"
+  add_foreign_key "fast_pass_enrollments", "restaurants"
   add_foreign_key "fast_pass_enrollments", "students", primary_key: "user"
   add_foreign_key "fast_pass_enrollments", "timeframes", on_delete: :restrict
+  add_foreign_key "notifications", "fast_pass_enrollments"
   add_foreign_key "students", "accounts", column: "user", primary_key: "user"
   add_foreign_key "timeframes", "shifts"
   add_foreign_key "transactions", "accesses"
