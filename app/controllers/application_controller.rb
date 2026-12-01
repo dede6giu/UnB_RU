@@ -1,3 +1,9 @@
+##
+# Controller base de todos os controllers do sistema.
+#
+# Bloqueia navegadores antigos e oferece às views e aos controllers os métodos
+# `current_admin`, `current_operator` e `current_student`, que dizem quem está
+# logado na sessão.
 class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -13,8 +19,8 @@ class ApplicationController < ActionController::Base
   # Admin logado na sessão atual.
   #
   # Não recebe argumentos. Retorna a Account do admin cuja matrícula está em
-  # <tt>session[:admin_id]</tt>, ou +nil+ se ninguém estiver logado como admin.
-  # Não tem efeitos colaterais além de guardar o resultado em <tt>@current_admin</tt>.
+  # `session[:admin_id]`, ou `nil` se ninguém estiver logado como admin.
+  # Não tem efeitos colaterais além de guardar o resultado em `@current_admin`.
   def current_admin
     @current_admin ||= Account.find_by(user: session[:admin_id], role: "admin")
   end
@@ -23,8 +29,8 @@ class ApplicationController < ActionController::Base
   # Operador logado na sessão atual.
   #
   # Não recebe argumentos. Retorna a Account do operador cuja matrícula está em
-  # <tt>session[:operator_id]</tt>, ou +nil+ se ninguém estiver logado como operador.
-  # Não tem efeitos colaterais além de guardar o resultado em <tt>@current_operator</tt>.
+  # `session[:operator_id]`, ou `nil` se ninguém estiver logado como operador.
+  # Não tem efeitos colaterais além de guardar o resultado em `@current_operator`.
   def current_operator
     @current_operator ||= Account.find_by(user: session[:operator_id], role: "operator")
   end
@@ -33,9 +39,9 @@ class ApplicationController < ActionController::Base
   # Estudante logado na sessão atual.
   #
   # Não recebe argumentos. Busca a Account de estudante cuja matrícula está em
-  # <tt>session[:student_id]</tt> e retorna o Student dela (é ele que tem saldo e
-  # lançamentos), ou +nil+ se ninguém estiver logado como estudante.
-  # Não tem efeitos colaterais além de guardar o resultado em <tt>@current_student</tt>.
+  # `session[:student_id]` e retorna o Student dela (é ele que tem saldo e
+  # lançamentos), ou `nil` se ninguém estiver logado como estudante.
+  # Não tem efeitos colaterais além de guardar o resultado em `@current_student`.
   def current_student
     @current_student ||= Account.find_by(user: session[:student_id], role: "student")&.student
   end
