@@ -33,18 +33,18 @@ def student_for_export
   conta.student
 end
 
-Given('there is access history in the restaurants {string} and {string}') do |filtrado, nao_filtrado|
+Dado('que existe histórico de acessos nos restaurantes {string} e {string}') do |filtrado, nao_filtrado|
   restaurant_with_accesses(filtrado)
   restaurant_with_accesses(nao_filtrado)
   visit global_history_path
 end
 
-Given('there is access history in the restaurant {string}') do |nome|
+Dado('que existe histórico de acessos no restaurante {string}') do |nome|
   restaurant_with_accesses(nome)
   visit global_history_path
 end
 
-Given('there is global history today') do
+Dado(/^(?:que )?existe histórico global hoje$/) do
   restaurante = Restaurant.order(:id).last
   catraca = restaurante.turnstiles.first
   aluno = student_for_export
@@ -62,7 +62,7 @@ Given('there is global history today') do
   visit global_history_path
 end
 
-When('I filter by restaurant {string}') do |nome|
+Quando('filtro pelo restaurante {string}') do |nome|
   restaurante = Restaurant.find_or_create_by!(name: nome) do |r|
     r.campus = "Campus #{nome}"
   end
@@ -76,12 +76,12 @@ When('I filter by restaurant {string}') do |nome|
   click_button "Filtrar"
 end
 
-When('I filter by today') do
+Quando(/^(?:eu )?filtro por hoje$/) do
   fill_in "date", with: Date.current.iso8601
   click_button "Filtrar"
 end
 
-Then('a PDF file for the global history downloads') do
+Então(/^um PDF do histórico global é baixado$/) do
   expect(page.response_headers["Content-Type"]).to eq("application/pdf")
   expect(page.response_headers["Content-Disposition"]).to include("historico-global")
 
@@ -89,7 +89,7 @@ Then('a PDF file for the global history downloads') do
   expect(@pdf_text).to include("Histórico Global de Acessos")
 end
 
-Then('the PDF should only contain entries for the restaurant {string}') do |nome|
+Então('o PDF deve conter apenas entradas do restaurante {string}') do |nome|
   expect(@pdf_text).to include(nome)
 
   Restaurant.where.not(name: nome).pluck(:name).each do |outro|
@@ -97,6 +97,6 @@ Then('the PDF should only contain entries for the restaurant {string}') do |nome
   end
 end
 
-Then('the PDF should show the filter by date today') do
+Então(/^o PDF deve mostrar o filtro por data de hoje$/) do
   expect(@pdf_text).to include("Data: #{Date.current.strftime('%d/%m/%Y')}")
 end
