@@ -36,8 +36,6 @@ class Shift < ApplicationRecord
     %i[starts_at ends_at].each do |attribute|
       value = public_send(attribute)
       next if value.blank? || valid_time?(value)
-
-      errors.add(attribute, :invalid)
     end
   end
 
