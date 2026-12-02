@@ -1,27 +1,28 @@
+# language: pt
 @wip
-Feature: Local access history of the turnstile
-    As an operator
-    I want to see the accesses recorded at the turnstile I am operating
-    So that I can audit the local flow
+Funcionalidade: Histórico local de acessos da catraca
+    Como operador
+    Quero visualizar os acessos registrados na catraca que estou operando
+    Para que eu possa auditar o fluxo local
 
-    Background:
-        Given there are restaurants with turnstiles
-        And I am an operator
-        And I have a turnstile
-        And I am on the "Histórico Local de Acessos" page
+    Contexto:
+        Dado que existem restaurantes com catracas
+        E eu sou um operador
+        E tenho uma catraca
+        E estou na página "Histórico Local de Acessos"
 
-    # Positive Scenarios
-    Scenario: See history of my turnstile
-        Given my turnstile has history
-        Then I should see the history of my turnstile
-        And I should see newest access first
+    # Cenários positivos
+    Cenário: Visualizar o histórico da minha catraca
+        Dado que minha catraca possui um histórico
+        Então devo visualizar o histórico da minha catraca
+        E devo ver os acessos mais recentes primeiro
 
-    Scenario: Blocked entries show the reason
-        Given a student was blocked at my turnstile for some reason
-        Then I should see a blocked turnstile entry
-        And I should see that blocked entry reason
+    Cenário: Entradas bloqueadas exibem o motivo
+        Dado que um estudante foi bloqueado na minha catraca por algum motivo
+        Então devo visualizar um registro de entrada bloqueada na catraca
+        E devo ver o motivo desse bloqueio
 
-    # Negative Scenarios
-    Scenario: Turnstile with no entries yet
-        # Given my turnstile has no history
-        Then I should see a no turnstile history message
+    # Cenários negativos
+    Cenário: Catraca ainda sem registros de entrada
+        Dado que minha catraca não possui histórico
+        Então devo visualizar uma mensagem informando que não há histórico para a catraca

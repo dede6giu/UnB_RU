@@ -22,7 +22,7 @@ Dado(/^que agora é (.+) (antes do café da manhã|depois do café da manhã e a
     "depois do almoço e antes do jantar" => [ 15, 0 ],
     "depois do jantar" => [ 20, 0 ]
   }.fetch(moment)
-  set_cardapio_time(weekday, hour, minute)
+  set_cardapio_time(english_weekday(weekday), hour, minute)
 end
 
 Dado(/^que estou na página "(.+)"$/) do |page_alias|
@@ -91,4 +91,25 @@ def weekday_index(weekday)
   raise ArgumentError, "Dia da semana desconhecido: #{weekday}" unless index
 
   index
+end
+
+def english_weekday(weekday)
+  case weekday
+  when /[Dd]omingo/
+    'Sunday'
+  when /[Ss]egunda-(?:[Ff]eira)?/
+    'Monday'
+  when /[Tt]erça-(?:[Ff]eira)?/
+    'Tuesday'
+  when /[Qq]uarta-(?:[Ff]eira)?/
+    'Wednesday'
+  when /[Qq]uinta-(?:[Ff]eira)?/
+    'Thursday'
+  when /[Ss]exta-(?:[Ff]eira)?/
+    'Friday'
+  when /[Ss]ábado/
+    'Saturday'
+  else
+    raise "Invalid weekday at #{__FILE__}:#{__LINE__}"
+  end
 end

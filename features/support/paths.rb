@@ -17,6 +17,9 @@ module NavigationHelpers
     when /Cadastrar Catracas?/
       turnstile_base + '/new'
 
+    # Global history
+    when /^Histórico Global$/, /^Relatório Global de Operação$/ then global_history_path
+
     # Autentication paths
     when /^Autenticação de Admin$/ then new_admin_session_path
     when /^Autenticação do Operador$/ then new_operator_session_path
@@ -41,16 +44,16 @@ module NavigationHelpers
   def model_path_to(model_name, page_type, options = {})
     resulting_path = '/'
     case model_name
-    when /restaurants?/
+    when /restaurantes?/
       resulting_path += "admin/restaurants/"
-    when /turnstiles?/
+    when /catracas?/
       resulting_path += "admin/turnstiles/"
     else
       pending "Can't find mapping from \"#{model_name}\" to a model.\n" +
               "Now, go and add a mapping in #{__FILE__}"
     end
     case page_type
-    when /edit/
+    when /edição/, /editar/
       resulting_path += options[:model].id.to_s
       resulting_path += "/edit"
     else
