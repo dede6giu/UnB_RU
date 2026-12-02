@@ -10,27 +10,27 @@ After do
   travel_back if @cardapio_time_travelled
 end
 
-Given(/^(?:today|it) is (\w+) during (breakfast|lunch|dinner) time$/) do |weekday, meal|
-  hour, minute = { "breakfast" => [ 8, 0 ], "lunch" => [ 12, 0 ], "dinner" => [ 18, 0 ] }.fetch(meal)
-  set_cardapio_time(weekday, hour, minute)
+Dado(/^que é (.*) na hora do (.*)$/) do |weekday, meal|
+  hour, minute = { "café da manhã" => [ 8, 0 ], "almoço" => [ 12, 0 ], "jantar" => [ 18, 0 ] }.fetch(meal)
+  set_cardapio_time(english_weekday(weekday), hour, minute)
 end
 
-Given(/^it is (\w+) (before breakfast time|after breakfast time and before lunch time|after lunch time and before dinner time|after dinner time)$/) do |weekday, moment|
+Dado(/^que é (.+) (antes do café da manhã|depois do café da manhã e antes do almoço|depois do almoço e antes do jantar|depois do jantar)$/) do |weekday, moment|
   hour, minute = {
-    "before breakfast time" => [ 6, 0 ],
-    "after breakfast time and before lunch time" => [ 10, 0 ],
-    "after lunch time and before dinner time" => [ 15, 0 ],
-    "after dinner time" => [ 20, 0 ]
+    "antes do café da manhã" => [ 6, 0 ],
+    "depois do café da manhã e antes do almoço" => [ 10, 0 ],
+    "depois do almoço e antes do jantar" => [ 15, 0 ],
+    "depois do jantar" => [ 20, 0 ]
   }.fetch(moment)
-  set_cardapio_time(weekday, hour, minute)
+  set_cardapio_time(english_weekday(weekday), hour, minute)
 end
 
-Then(/^I should see the (breakfast|lunch|dinner) menu for (\w+)$/) do |meal, weekday|
-  expected_weekday = portuguese_weekday(weekday)
+Então(/^devo ver o cardápio do (café da manhã|almoço|jantar) de (.*)$/) do |meal, weekday|
+  expected_weekday = portuguese_weekday(english_weekday(weekday))
   expected_meal = {
-    "breakfast" => "Café da Manhã",
-    "lunch" => "Almoço",
-    "dinner" => "Janta"
+    "café da manhã" => "Café da Manhã",
+    "almoço" => "Almoço",
+    "jantar" => "Janta"
   }.fetch(meal)
 
   if page.has_css?("#selected-menus")
@@ -85,4 +85,25 @@ def portuguese_weekday(weekday)
   raise ArgumentError, "Unknown weekday: #{weekday}" unless weekday_index
 
   MenuCatalog::WEEKDAYS.fetch(weekday_index).last
+end
+
+def english_weekday(weekday)
+  case weekday
+  when /[Dd]omingo/
+    'Sunday'
+  when /[Ss]egunda-(?:[Ff]eira)?/
+    'Monday'
+  when /[Tt]erça-(?:[Ff]eira)?/
+    'Tuesday'
+  when /[Qq]uarta-(?:[Ff]eira)?/
+    'Wednesday'
+  when /[Qq]uinta-(?:[Ff]eira)?/
+    'Thursday'
+  when /[Ss]exta-(?:[Ff]eira)?/
+    'Friday'
+  when /[Ss]ábado/
+    'Saturday'
+  else
+    raise "Invalid weekday at #{__FILE__}:#{__LINE__}"
+  end
 end

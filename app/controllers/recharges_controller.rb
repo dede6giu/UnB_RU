@@ -28,12 +28,20 @@ class RechargesController < ApplicationController
     if @recharge.save
       redirect_to new_recharge_path, notice: "Recarga realizada com sucesso."
     else
-      flash.now[:alert] = @recharge.errors.first.message
-      render :new, status: :unprocessable_content
+      render_error
     end
   end
 
   private
+
+  ##
+  # Mostra a tela de recarga de novo com o primeiro erro da recarga.
+  #
+  # Não recebe argumentos (usa `@recharge`). Responde com status 422; não altera o banco.
+  def render_error
+    flash.now[:alert] = @recharge.errors.first.message
+    render :new, status: :unprocessable_content
+  end
 
   ##
   # Campos do formulário de recarga que o controller aceita.

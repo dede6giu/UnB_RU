@@ -3,50 +3,64 @@ module MessageTexts
     case message_alias
 
     # Restaurant
-    when /restaurant name is empty/
+    when /nome do restaurante está vazio/
       'Nome não pode ser vazio'
-    when /restaurant campus is empty/
+    when /campus do restaurante está vazio/
       'Campus não pode ser vazio'
-    when /existing restaurant/
+    when /restaurante existente/
       'Restaurante já existente'
 
     # Turnstile
-    when /turnstiles in operation/
+    when /catracas em operação/
       'Há catracas em operação'
-    when /turnstile in operation/
+    when /catraca em operação/
       'Um operador está atuando na catraca'
-    when /turnstile name is empty/
+    when /nome da catraca está vazio/
       'Nome não pode ser vazio'
-    when /existing turnstile/
+    when /catraca existente/
       'Catraca já existente'
 
-    when /incorrect credentials/
+    # Shift configuration
+    when /turno inválido/
+      "Horário inválido. Verifique os horários e evite sobreposição entre turnos."
+
+    when /credenciais incorretas|incorrect credentials/
       'Matrícula ou senha incorretas.'
-    when /invalid (admin|operator|student) id/
+    when /matrícula inválida|invalid (admin|operator|student) id/
       'Matrícula inválida.'
 
-    when /successful recharge/
+    when /recarga realizada/
       'Recarga realizada com sucesso.'
-    when /invalid credit amount/
+    when /quantidade inválida/
       'Quantidade inválida.'
-    when /invalid Credit Card info/
+    when /dados do cartão inválidos/
       'Dados do cartão inválidos.'
-    when /no transaction history/
+    when /extrato vazio/
       'Você ainda não tem lançamentos.'
 
-    when /existing student/
+    when /estudante existente/
       'Matrícula já registrada.'
-    when /student name is empty/
+    when /nome do estudante está vazio/
       'Nome não pode ser vazio.'
-    when /too short password/
+    when /senha muito curta/
       'Senha deve ter 8 ou mais caracteres.'
 
-    when /access allowed/
+    when /acesso liberado/
       'Acesso liberado'
-    when /not enough balance/
+    when /saldo insuficiente/
       'Saldo insuficiente'
-    when /unregistered registration/
+    when /matrícula não cadastrada/
       'Matrícula não cadastrada'
+
+    when /histórico global vazio/
+      'Ainda não há histórico de acessos.'
+
+    when /escolha uma catraca/
+      "Escolha um ponto de acesso para iniciar a operação."
+    when /catraca inativa/
+      "O ponto de acesso escolhido está inativo."
+    when /catraca já em operação/
+      "O ponto de acesso escolhido já está em operação."
 
     else
       pending "Can't find mapping from \"#{message_alias}\" to a message.\n" +

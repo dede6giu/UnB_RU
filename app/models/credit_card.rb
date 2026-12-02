@@ -33,8 +33,15 @@ class CreditCard
   def expiry_not_in_the_past
     return if errors.include?(:expiry)
 
-    month, year = expiry.split("/").map(&:to_i)
-    last_valid_day = Date.new(2000 + year, month, 1).end_of_month
     errors.add(:expiry, "está vencida") if last_valid_day < Date.current
+  end
+
+  ##
+  # Último dia em que o cartão ainda vale: o fim do mês da validade MM/AA.
+  #
+  # Não recebe argumentos (usa `expiry`, já no formato certo). Retorna um Date; sem efeitos colaterais.
+  def last_valid_day
+    month, year = expiry.split("/").map(&:to_i)
+    Date.new(2000 + year, month, 1).end_of_month
   end
 end

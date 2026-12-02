@@ -1,40 +1,42 @@
-Feature: Login as an admin
-    As an admin
-    I want to login to my account so I can manage restaurants, turnstiles and reports
+# language: pt
+Funcionalidade: Login como admin
+    Como um administrador
+    Eu quero entrar na minha conta
+    Para que eu possa administrar restaurantes, catracas e relatórios
 
-    Background:
-        Given there is admins
-        And I am on the "Autenticação de Admin" page
+    Contexto:
+        Dado que existem admins
+        E que estou na página "Autenticação de Admin"
 
-    # Positive Scenarios
-    Scenario: Valid admin login
-        Given I know an admin
-        When I fill "admin-user" knowingly
-        And I fill "admin-pass" knowingly
-        And I click on the login button
-        Then I should be authenticated
-        And I should be on the "Gestão de Restaurantes e Catracas" page
+    # Cenários positivos
+    Cenário: Login de admin válido
+        Dado que conheço um admin
+        Quando preencho "admin-user" com os dados que conheço
+        E preencho "admin-pass" com os dados que conheço
+        E clico no botão de login
+        Então devo estar autenticado
+        E devo estar na página "Gestão de Restaurantes e Catracas"
 
-    # Negative Scenarios
-    Scenario: Invalid admin ID
-        When I fill "admin-user" incorrectly
-        And I fill "admin-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação de Admin" page
-        And I should see an invalid admin id message
+    # Cenários negativos
+    Cenário: Matrícula de admin inválida
+        Quando preencho "admin-user" incorretamente
+        E preencho "admin-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação de Admin"
+        E devo ver uma mensagem de matrícula inválida
 
-    Scenario: Incorrect password
-        Given I know an admin
-        When I fill "admin-user" correctly
-        And I fill "admin-pass" incorrectly
-        And I click on the login button
-        Then I should be on the "Autenticação de Admin" page
-        And I should see an incorrect credentials message
+    Cenário: Senha incorreta
+        Dado que conheço um admin
+        Quando preencho "admin-user" corretamente
+        E preencho "admin-pass" incorretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação de Admin"
+        E devo ver uma mensagem de credenciais incorretas
 
-    Scenario: Non-existing admin ID
-        Given I know all admins
-        When I fill "admin-user" unknowingly
-        And I fill "admin-pass" correctly
-        And I click on the login button
-        Then I should be on the "Autenticação de Admin" page
-        And I should see an incorrect credentials message
+    Cenário: Matrícula de admin inexistente
+        Dado que conheço todos os admins
+        Quando preencho "admin-user" com dados desconhecidos
+        E preencho "admin-pass" corretamente
+        E clico no botão de login
+        Então devo estar na página "Autenticação de Admin"
+        E devo ver uma mensagem de credenciais incorretas

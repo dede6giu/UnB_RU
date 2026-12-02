@@ -2,8 +2,8 @@
 # para operadores.
 class AccessPointsController < ApplicationController
   layout "operator"
-  helper_method :current_operator
   before_action :load_restaurants, only: %i[new create]
+  before_action :set_operator_turnstile, only: %i[show validate]
 
 
   ##
@@ -22,7 +22,6 @@ class AccessPointsController < ApplicationController
   # Notavelmente, se o operador não tiver uma catraca associada ainda,
   # este é redirecionado para AccessPointsController#new.
   def show
-    @turnstile = Turnstile.find_by(operator_id: session[:operator_id])
     redirect_to new_access_point_path if @turnstile.nil?
     @entry = flash[:entry]
     @student = Student.find_by(user: flash[:registration])
@@ -38,7 +37,10 @@ class AccessPointsController < ApplicationController
   # assim atualizar a página não cobra de novo. Quando libera, cria um débito e diminui o saldo do estudante.
   def validate
     student = Student.find_by(user: params[:registration])
-    redirect_to access_point_path, flash: { entry: entry_result(student), registration: params[:registration] }
+    result = entry_result(student)
+    register_access(student, result)
+
+    redirect_to access_point_path, flash: { entry: result, registration: params[:registration] }
   end
 
   ##
@@ -54,20 +56,12 @@ class AccessPointsController < ApplicationController
   def create
     operator = Account.find_by(user: session[:operator_id], role: "operator")
     turnstile = Turnstile.find_by(id: params.dig(:access_point, :turnstile_id))
-    if turnstile.nil?
-      render_error("Escolha um ponto de acesso para iniciar a operação.")
-    elsif turnstile.operation == "Inativa"
-      render_error("O ponto de acesso escolhido está inativo.")
-    elsif %w[ Operando FastPass ].include?(turnstile.operation)
-      render_error("O ponto de acesso escolhido já está em operação.")
-    else
-      current_turnstile = Turnstile.find_by(operator_id: operator.id)
-      Turnstile.transaction do
-        current_turnstile&.update!(operator_id: nil, operation: "Ativa")
-        turnstile.update!(operator_id: operator.id, operation: "Operando")
-      end
-      redirect_to access_point_path, notice: "Operação iniciada com sucesso."
-    end
+    erro = erro_da_catraca(turnstile)
+    return render_error(erro) if erro
+
+    assumir_catraca(turnstile, operator)
+
+    redirect_to access_point_path, notice: "Operação iniciada com sucesso."
   end
 
   ##
@@ -102,8 +96,13 @@ class AccessPointsController < ApplicationController
     @restaurants = Restaurant.includes(:turnstiles).order(:campus, :name)
   end
 
-  def current_operator
-    @current_operator ||= Account.find_by(user: session[:operator_id], role: "operator")
+  ##
+  # Carrega a catraca em operação do operador logado.
+  #
+  # Não recebe argumentos. Define `@turnstile` (ou `nil` quando não há catraca em operação).
+  # Não altera o banco de dados.
+  def set_operator_turnstile
+    @turnstile = Turnstile.find_by(operator_id: session[:operator_id])
   end
 
   ##
@@ -121,14 +120,96 @@ class AccessPointsController < ApplicationController
     end
   end
 
+  ##
+  # Registra o acesso do terminal de validação no histórico global.
+  #
+  # Recebe o estudante encontrado (ou `nil`) e o resultado de `entry_result`.
+  # Retorna o `Access` criado, ou `nil` quando não há catraca em operação.
+  # Escreve no banco: cria um `Access` com o turno da hora atual (vazio fora dos turnos); quando liberado,
+  # vincula o débito gerado.
+  def register_access(student, result)
+    return if @turnstile.nil?
+
+    Access.transaction do
+      access = Access.create!(
+        student: student,
+        registration: params[:registration],
+        restaurant: @turnstile.restaurant,
+        turnstile: @turnstile,
+        shift: Shift.at(Time.current),
+        status: result == "allowed" ? "allowed" : "blocked",
+        reason: access_reason(result)
+      )
+      link_debit(access) if result == "allowed"
+    end
+  end
+
+  ##
+  # Traduz o resultado de `entry_result` para o motivo gravado no acesso.
+  #
+  # Retorna `"no_balance"`, `"not_found"` ou `nil` (acesso liberado).
+  def access_reason(result)
+    return "no_balance" if result == "no_balance"
+    return "not_found" if result == "not_found"
+
+    nil
+  end
+
+  ##
+  # Vincula o débito recém-criado ao acesso liberado.
+  #
+  # Não retorna valor. Atualiza `transactions.access_id` do último débito do estudante.
+  def link_debit(access)
+    Transaction.debits.where(student_id: access.student_id).order(:id).last&.update!(access: access)
+  end
+
+  ##
+  # Mostra mensagem de erro e volta para o formulário de escolha de catraca.
+  #
+  # Recebe o texto de alerta. Renderiza a view `new` com status 422.
   def render_error(message)
     flash.now[:alert] = message
     render :new, status: :unprocessable_entity
   end
 
-    def exigir_operador
+  ##
+  # `before_action` que barra quem não está logado como operador.
+  #
+  # Se existe `session[:operator_id]`, não faz nada e a action continua;
+  # se não existe, redireciona para o login do operador com um alerta.
+  def exigir_operador
     return if session[:operator_id].present?
 
     redirect_to new_operator_session_path, alert: "Faça login para continuar."
+  end
+
+  ##
+  # Verifica se a catraca escolhida pode iniciar uma operação.
+  #
+  # Recebe a catraca encontrada pelo `turnstile_id` do formulário (ou `nil` se não existe).
+  # Retorna a mensagem de erro (catraca não escolhida, Inativa ou já em operação),
+  # ou `nil` quando a catraca está livre para operar.
+  def erro_da_catraca(turnstile)
+    if turnstile.nil?
+      "Escolha um ponto de acesso para iniciar a operação."
+    elsif turnstile.operation == "Inativa"
+      "O ponto de acesso escolhido está inativo."
+    elsif %w[ Operando FastPass ].include?(turnstile.operation)
+      "O ponto de acesso escolhido já está em operação."
     end
+  end
+
+  ##
+  # Associa o operador a catraca escolhida, liberando a catraca que ele operava antes.
+  #
+  # Recebe o operador logado (`Account`) e a catraca escolhida (`Turnstile`), já validada por `erro_da_catraca`.
+  #
+  # A catraca anterior do operador (se houver) fica "Ativa" e sem operador; a nova fica "Operando" com o operador associado.
+  def assumir_catraca(turnstile, operator)
+    current_turnstile = Turnstile.find_by(operator_id: operator.id)
+    Turnstile.transaction do
+      current_turnstile&.update!(operator_id: nil, operation: "Ativa")
+      turnstile.update!(operator_id: operator.id, operation: "Operando")
+    end
+  end
 end
