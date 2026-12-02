@@ -95,6 +95,11 @@ class RestaurantsController < ApplicationController
 
   private
 
+  ##
+  # Filtro (`before_action`) que só deixa passar o admin logado.
+  #
+  # Não recebe argumentos e não retorna valor útil. Sem admin na sessão, redireciona para o login de
+  # admin com "Faça login para continuar."; não altera o banco.
   def exigir_admin
     return if session[:admin_id].present?
 

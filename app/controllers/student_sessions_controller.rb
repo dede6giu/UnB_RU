@@ -79,19 +79,41 @@ class StudentSessionsController < ApplicationController
 
   private
 
+  ##
+  # Tenta criar a conta de um estudante novo com os dados do cadastro.
+  #
+  # Recebe os campos do formulário (`params`, com `:student_user`, `:student_name` e
+  # `:student_password`). Retorna um array com dois valores: `true` ou `false` (se salvou) e a Account,
+  # que traz os erros quando não salva. Quando salva, grava a conta e o perfil de estudante no banco.
   def create_new_student(params)
     student = Account.new(user: params[:student_user], name: params[:student_name], role: "student", password: params[:student_password])
     [ student.save, student ]
   end
 
+  ##
+  # Campos do formulário de login de estudante que o controller aceita.
+  #
+  # Não recebe argumentos. Retorna os parâmetros permitidos de `params[:student]` (`:user` e
+  # `:password`); sem efeitos colaterais.
   def student_params
     params.require(:student).permit(:user, :password)
   end
 
+  ##
+  # Diz se a matrícula tem o formato de estudante (AA SS DDDDD, por exemplo 232012345).
+  #
+  # Recebe a matrícula digitada (`userid`). Retorna 0 quando o formato está certo e `nil` quando não
+  # está; sem efeitos colaterais.
   def valid_userid(userid)
     userid =~ Account.user_format_for("student")
   end
 
+  ##
+  # Confere a matrícula e a senha de um estudante.
+  #
+  # Recebe os campos do formulário (`account_values`, com `:user` e `:password`). Retorna a Account do
+  # estudante quando a senha confere, ou `false` quando a conta não existe, não é de estudante ou a
+  # senha está errada. Só lê o banco.
   def authenticate_student(account_values)
     student = Account.find_by(user: account_values[:user], role: "student")
     if student
@@ -101,6 +123,12 @@ class StudentSessionsController < ApplicationController
     end
   end
 
+  ##
+  # Mostra o login de novo com o motivo da falha: "Matrícula inválida." quando o formato está errado,
+  # ou "Matrícula ou senha incorretas." quando o formato está certo, sem dizer qual dos dois errou.
+  #
+  # Recebe os campos do formulário (`account_values`). Não retorna valor útil; responde com status 422
+  # e não altera o banco.
   def failed_login(account_values)
     if valid_userid(account_values[:user])
       flash.now[:alert] = "Matrícula ou senha incorretas."

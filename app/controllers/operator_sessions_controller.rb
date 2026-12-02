@@ -52,14 +52,30 @@ class OperatorSessionsController < ApplicationController
 
   private
 
+  ##
+  # Campos do formulário de login de operador que o controller aceita.
+  #
+  # Não recebe argumentos. Retorna os parâmetros permitidos de `params[:operator]` (`:user` e
+  # `:password`); sem efeitos colaterais.
   def operator_params
     params.require(:operator).permit(:user, :password)
   end
 
+  ##
+  # Diz se a matrícula tem o formato de operador (7 dígitos).
+  #
+  # Recebe a matrícula digitada (`userid`). Retorna 0 quando o formato está certo e `nil` quando não
+  # está; sem efeitos colaterais.
   def valid_userid(userid)
     userid =~ Account.user_format_for("operator")
   end
 
+  ##
+  # Confere a matrícula e a senha de um operador.
+  #
+  # Recebe os campos do formulário (`account_values`, com `:user` e `:password`). Retorna a Account do
+  # operador quando a senha confere, ou `false` quando a conta não existe, não é de operador ou a senha
+  # está errada. Só lê o banco.
   def authenticate_operator(account_values)
     operator = Account.find_by(user: account_values[:user], role: "operator")
     if operator
@@ -69,6 +85,12 @@ class OperatorSessionsController < ApplicationController
     end
   end
 
+  ##
+  # Mostra o login de novo com o motivo da falha: "Matrícula inválida." quando o formato está errado,
+  # ou "Matrícula ou senha incorretas." quando o formato está certo, sem dizer qual dos dois errou.
+  #
+  # Recebe os campos do formulário (`account_values`). Não retorna valor útil; responde com status 422
+  # e não altera o banco.
   def failed_login(account_values)
     if valid_userid(account_values[:user])
       flash.now[:alert] = "Matrícula ou senha incorretas."
