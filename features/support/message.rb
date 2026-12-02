@@ -55,6 +55,9 @@ module MessageTexts
     when /histórico global vazio/
       'Ainda não há histórico de acessos.'
 
+    when /cota inválida/
+      'Cota inválida.'
+
     when /escolha uma catraca/
       "Escolha um ponto de acesso para iniciar a operação."
     when /catraca inativa/
