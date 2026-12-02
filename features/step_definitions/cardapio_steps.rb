@@ -10,12 +10,12 @@ After do
   travel_back if @cardapio_time_travelled
 end
 
-Dado(/^que (?:hoje|agora) é (.+) durante o horário do (café da manhã|almoço|jantar)$/) do |weekday, meal|
+Dado(/^que (?:(?:hoje|agora) )?é (.+) (?:durante o horário|na hora) do (café da manhã|almoço|jantar)$/) do |weekday, meal|
   hour, minute = { "café da manhã" => [ 8, 0 ], "almoço" => [ 12, 0 ], "jantar" => [ 18, 0 ] }.fetch(meal)
   set_cardapio_time(weekday, hour, minute)
 end
 
-Dado(/^que agora é (.+) (antes do café da manhã|depois do café da manhã e antes do almoço|depois do almoço e antes do jantar|depois do jantar)$/) do |weekday, moment|
+Dado(/^que (?:agora )?é (.+) (antes do café da manhã|depois do café da manhã e antes do almoço|depois do almoço e antes do jantar|depois do jantar)$/) do |weekday, moment|
   hour, minute = {
     "antes do café da manhã" => [ 6, 0 ],
     "depois do café da manhã e antes do almoço" => [ 10, 0 ],
@@ -29,7 +29,7 @@ Dado(/^que sou estudante$/) do
   step "que sou um estudante"
 end
 
-Então(/^devo ver o cardápio de (café da manhã|almoço|jantar) de (.+)$/) do |meal, weekday|
+Então(/^devo ver o cardápio d[eo] (café da manhã|almoço|jantar) de (.+)$/) do |meal, weekday|
   expected_weekday = portuguese_weekday(weekday)
   expected_meal = { "café da manhã" => "Café da Manhã", "almoço" => "Almoço", "jantar" => "Janta" }.fetch(meal)
 
