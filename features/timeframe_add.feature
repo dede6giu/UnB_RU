@@ -1,42 +1,42 @@
+# language: pt
 @wip
-Feature: Shift and Time-frame Management
-    As an administrator
-    I want to create as many FastPass time frames as I want,
-    for any meal and with any duration
-    So that I can organize the distribution of FastPasses
+Funcionalidade: Gerenciamento de turnos e intervalos do FastPass
+    Como administrador
+    Quero criar quantos intervalos do FastPass forem necessários, para qualquer refeição e com qualquer duração
+    Para organizar a distribuição dos FastPasses
 
-    Background:
-        Given I am logged in as an admin
-        And I am on the "Turnos e Time-frames" page
-        And the lunch shift goes from "11:15" to "14:15"
+    Contexto:
+        Dado que estou autenticado como administrador
+        E estou na página "Turnos e Time-frames"
+        E o turno do almoço vai das "11:15" às "14:15"
 
-    # Positive Scenarios
-    Scenario Outline: Create a FastPass time frame
-        When I create a lunch time frame from "<start>" to "<end>"
-        And I click on the save configuration button
-        Then I should see the "<start>" to "<end>" time frame in the lunch shift
+    # Cenários positivos
+    Esquema do Cenário: Criar um intervalo do FastPass
+        Quando crio um intervalo do FastPass no almoço das "<início>" às "<fim>"
+        E clico no botão de salvar configuração
+        Então devo ver o intervalo das "<início>" às "<fim>" no turno do almoço
 
-        Examples:
-            | start | end   |
-            | 11:30 | 11:45 |
-            | 12:00 | 12:40 |
-            | 11:15 | 14:15 |
+        Exemplos:
+            | início | fim   |
+            | 11:30  | 11:45 |
+            | 12:00  | 12:40 |
+            | 11:15  | 14:15 |
 
-    Scenario: Create several time frames in the same shift
-        When I create a lunch time frame from "11:30" to "11:45"
-        And I create a lunch time frame from "12:00" to "12:30"
-        And I click on the save configuration button
-        Then I should see 2 time frames in the lunch shift
+    Cenário: Criar vários intervalos no mesmo turno
+        Quando crio um intervalo do FastPass no almoço das "11:30" às "11:45"
+        E crio um intervalo do FastPass no almoço das "12:00" às "12:30"
+        E clico no botão de salvar configuração
+        Então devo ver 2 intervalos no turno do almoço
 
-    # Negative Scenarios
-    Scenario Outline: Invalid time frame
-        When I create a lunch time frame from "<start>" to "<end>"
-        And I click on the save configuration button
-        Then I should see an invalid time frame message
+    # Cenários negativos
+    Esquema do Cenário: Intervalo inválido
+        Quando crio um intervalo do FastPass no almoço das "<início>" às "<fim>"
+        E clico no botão de salvar configuração
+        Então devo ver uma mensagem de intervalo inválido
 
-        Examples:
-            | start | end   | reason                     |
-            | 10:00 | 10:30 | outside the lunch shift    |
-            | 14:00 | 14:30 | ends after the lunch shift |
-            | 12:30 | 12:00 | ends before it starts      |
-            | 12:00 | 12:00 | zero duration              |
+        Exemplos:
+            | início | fim   | motivo                          |
+            | 10:00  | 10:30 | fora do turno do almoço         |
+            | 14:00  | 14:30 | termina depois do turno do almoço |
+            | 12:30  | 12:00 | termina antes de começar        |
+            | 12:00  | 12:00 | duração igual a zero            |
