@@ -1,30 +1,31 @@
+# language: pt
 @wip
-Feature: Time frame removal
-    As an administrator
-    I want to remove FastPass time frames
-    So that students only enroll in time frames that really exist
+Funcionalidade: Remoção de intervalos de tempo
+    Como administrador
+    Quero remover os intervalos de tempo do FastPass
+    Para que os alunos só se inscrevam em intervalos de tempo que realmente existem
 
-    Background:
-        Given I am logged in as an admin
-        And the lunch shift goes from "11:15" to "14:15"
-        And the lunch shift has a time frame from "12:00" to "12:15"
-        And I am on the "Turnos e Time-frames" page
+    Contexto:
+        Dado que estou logado como admin
+        E o turno de almoço vai das "11:15" às "14:15"
+        E o turno de almoço tem um intervalo de tempo de "12:00" a "12:15"
+        E estou na página "Turnos e Time-frames"
 
-    # Positive Scenarios
-    Scenario: Remove a time frame
-        When I click the remove button of the "12:00" to "12:15" time frame
-        And I confirm
-        Then I should not see the "12:00" to "12:15" time frame in the lunch shift
+    # Cenários Positivos
+    Cenário: Remover um intervalo de tempo
+        Quando clico no botão de remover do intervalo de tempo de "12:00" a "12:15"
+        E confirmo
+        Então não devo ver o intervalo de tempo de "12:00" a "12:15" no turno de almoço
 
-    # Negative Scenarios
-    Scenario: Give up mid-removal
-        When I click the remove button of the "12:00" to "12:15" time frame
-        And I cancel
-        Then I should see the "12:00" to "12:15" time frame in the lunch shift
+    # Cenários Negativos
+    Cenário: Desistir no meio da remoção
+        Quando clico no botão de remover do intervalo de tempo de "12:00" a "12:15"
+        E cancelo
+        Então devo ver o intervalo de tempo de "12:00" a "12:15" no turno de almoço
 
-    Scenario: Time frame with students enrolled
-        Given there are students enrolled in the "12:00" to "12:15" time frame
-        When I click the remove button of the "12:00" to "12:15" time frame
-        And I confirm
-        Then I should see the "12:00" to "12:15" time frame in the lunch shift
-        And I should see a time frame with students enrolled message
+    Cenário: Intervalo de tempo com alunos inscritos
+        Dado que há alunos inscritos no intervalo de tempo de "12:00" a "12:15"
+        Quando clico no botão de remover do intervalo de tempo de "12:00" a "12:15"
+        E confirmo
+        Então devo ver o intervalo de tempo de "12:00" a "12:15" no turno de almoço
+        E devo ver uma mensagem de intervalo de tempo com alunos inscritos

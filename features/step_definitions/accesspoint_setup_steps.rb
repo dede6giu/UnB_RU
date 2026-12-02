@@ -39,6 +39,6 @@ Dado('que conheço uma catraca inativa') do
   @turnstiles = Turnstile.find_by(operation: 'Inativa')
 end
 
-Given('que conheço uma catraca operando') do
+Dado('que conheço uma catraca operando') do
   @turnstiles = Turnstile.find_by(operation: 'Operando')
 end

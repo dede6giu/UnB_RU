@@ -6,7 +6,7 @@ Então(/^eu devo ver o novo restaurante$/) do
     Restaurant.all.where(name: value_name, campus: value_campus).empty?
 end
 
-Given(/^que o restaurante que conheço tem uma catraca em estado (.*)$/) do |status|
+Dado(/^que o restaurante que conheço tem uma catraca em estado (.*)$/) do |status|
   r_id = @memory_know[:restaurant].id
   Turnstile.create!(name: valid_value("turnstile_name"),
                     operation: want_mapping(status)[:operation].sample,
