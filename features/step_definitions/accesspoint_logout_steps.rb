@@ -1,4 +1,4 @@
-Given('I have a turnstile') do
+Dado(/(?:que )?eu tenho uma catraca/) do
   restaurante = Restaurant.find_or_create_by!(name: "RU", campus: "Darcy Ribeiro")
   @turnstile = restaurante.turnstiles.find_or_create_by!(name: "T1") { |t| t.operation = "Ativa" }
   visit new_access_point_path
@@ -6,18 +6,18 @@ Given('I have a turnstile') do
   click_button 'Iniciar Operação'
 end
 
-When('I confirm') do
+Quando(/(?:eu )?confirmo/) do
   click_button 'Confirmar'
 end
 
-Then('I should have no turnstile') do
+Então(/(?:eu )?não devo ter uma catraca/) do
   expect(@turnstile.reload.operator_id).to be_nil
 end
 
-When('I cancel') do
+Quando(/(?:eu )?cancelo/) do
   click_on 'Cancelar'
 end
 
-Then('I should have my turnstile') do
+Então(/(?:eu )?devo ter a minha catraca/) do
   expect(@turnstile.reload.operator_id).to be_present
 end

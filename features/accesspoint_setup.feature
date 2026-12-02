@@ -1,36 +1,37 @@
-Feature: Access point setup
-    As an operator
-    I want to choose a restaurant and turnstile to operate
+# language: pt
+Funcionalidade: Conectar a uma catraca
+    Como um operador
+    Eu quero escolher uma catraca de um restaurante para operá-la
 
-    Background:
-        Given there are restaurants with turnstiles
-        And I am an operator
-        And I am on the "Configuração de Ponto" page
+    Contexto:
+        Dado que sou um operador
+        E existem restaurantes com catracas
+        E que eu estou na página "Configuração de Ponto"
 
-    # Positive Scenarios
-    Scenario: Choose a restaurant and a ready turnstile
-        Given I know an active turnstile
-        When I choose a turnstile knowingly
-        And I press the start operation button
-        Then I should be on the "Terminal de Validação" page
-        And I should see my turnstile
+    # Cenários Positivos
+    Cenário: Escolher uma catraca pronta
+        Dado que conheço uma catraca ativa
+        Quando eu escolho a catraca que conheço
+        E eu clico no botão de iniciar operação
+        Então eu devo estar na página do "Terminal de Validação"
+        E devo ver a minha catraca
 
-    # Negative Scenarios
-    Scenario: Choosing no turnstile
-        When I press the start operation button
-        Then I should be on the "Configuração de Ponto" page
-        And I should see the choose a turnstile message
+    # Cenários Negativos
+    Cenário: Não escolher nenhuma catraca
+        Quando eu clico no botão de iniciar operação
+        Então eu devo estar na página de "Configuração de Ponto"
+        E devo ver uma mensagem de escolha uma catraca
 
-    Scenario: Choosing an inactive turnstile
-        Given I know an inactive turnstile
-        When I choose a turnstile knowingly
-        And I press the start operation button
-        Then I should be on the "Configuração de Ponto" page
-        And I should see the inactive turnstile message
+    Cenário: Escolher uma catraca inativa
+        Dado que conheço uma catraca inativa
+        Quando eu escolho a catraca que conheço
+        E eu clico no botão de iniciar operação
+        Então eu devo estar na página de "Configuração de Ponto"
+        E devo ver uma mensagem de catraca inativa
 
-    Scenario: Choosing an operating turnstile
-        Given I know an operating turnstile
-        When I choose a turnstile knowingly
-        And I press the start operation button
-        Then I should be on the "Configuração de Ponto" page
-        And I should see the already operating turnstile message
+    Cenário: Escolher uma catraca atualmente operando
+        Dado que conheço uma catraca operando
+        Quando eu escolho a catraca que conheço
+        E eu clico no botão de iniciar operação
+        Então eu devo estar na página de "Configuração de Ponto"
+        E devo ver uma mensagem de catraca já em operação

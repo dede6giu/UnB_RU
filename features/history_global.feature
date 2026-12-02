@@ -1,32 +1,33 @@
-@wip
-Feature: Global access report
-    As an admin
-    I want to see every access entry and filter it by restaurant and turnstile
+# language: pt
+Funcionalidade: Relatório global de acessos
+    Como um administrador
+    Eu quero ver todas as entradas de acesso
+    Para que eu possa filtrá-las por restaurante e catraca
 
-    Background:
-        Given I am an admin
-        And there are restaurants with turnstiles
-        And I am on the "Histórico Global" page
+    Contexto:
+        Dado que sou um admin
+        E que existem restaurantes com catracas
+        E que estou na página "Histórico Global"
 
-    # Positive Scenarios
-    Scenario: See every access ungrouped
-        Given there is global history
-        Then I should see newest access first
+    # Cenários positivos
+    Cenário: Ver todos os acessos sem agrupamento
+        Dado que existe histórico global
+        Então devo ver os acessos mais recentes primeiro
 
-    Scenario: Filter the report by restaurant
-        Given I know a restaurant
-        And there is global history
-        When I filter by the restaurant I know
-        Then I should see only the entires of the restaurant I know
+    Cenário: Filtrar o relatório por restaurante
+        Dado que conheço um restaurante
+        E que existe histórico global
+        Quando filtro pelo restaurante que conheço
+        Então devo ver apenas as entradas do restaurante que conheço
 
-    Scenario: Filter the report by turnstile
-        Given I know a restaurant
-        And I know a turnstile of the restaurant I know
-        And there is global history
-        When I filter by the turnstile I know
-        Then I should see only the entires of the turnstile I know
+    Cenário: Filtrar o relatório por catraca
+        Dado que conheço um restaurante
+        E que conheço uma catraca do restaurante que conheço
+        E que existe histórico global
+        Quando filtro pela catraca que conheço
+        Então devo ver apenas as entradas da catraca que conheço
 
-    # Negative Scenarios
-    Scenario: No history yet
-        # Given there is no global history
-        Then I should see a no global history message
+    # Cenários negativos
+    Cenário: Sem histórico ainda
+        # Dado que não existe histórico global
+        Então devo ver uma mensagem de histórico global vazio

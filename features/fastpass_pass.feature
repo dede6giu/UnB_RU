@@ -1,27 +1,28 @@
+# language: pt
 @wip
-Feature: FastPass pass
-    As a student who won the FastPass raffle
-    I want to see my FastPass pass and free my spot if I cannot go
-    So that I know when and where to enter, and another student can use my spot
+Funcionalidade: Passe FastPass
+    Como um estudante que foi contemplado no sorteio do FastPass
+    Quero visualizar meu passe FastPass e liberar minha vaga caso não possa comparecer
+    Para saber quando e por onde entrar, e para que outro estudante possa utilizar a vaga
 
-    Background:
-        Given I am logged in as a student
-        And I have a lunch FastPass pass
-        And I am on the "Sorteio e Gestão do FastPass" page
+    Contexto:
+        Dado que estou logado como estudante
+        E possuo um passe FastPass para o almoço
+        E estou na página "Sorteio e Gestão do FastPass"
 
-    # Positive Scenarios
-    Scenario: See my FastPass pass
-        Then I should see my FastPass timeslot
-        And I should see my FastPass turnstile
-        And I should see my FastPass QR code
+    # Cenários Positivos
+    Cenário: Visualizar meu passe FastPass
+        Então devo ver o horário do meu FastPass
+        E devo ver a catraca designada para o meu FastPass
+        E devo ver o código QR do meu FastPass
 
-    Scenario: Free my spot
-        When I click on the free my spot button
-        Then I should see the FastPass spot freed message
-        And I should not see my FastPass QR code
+    Cenário: Liberar minha vaga
+        Quando clico no botão para liberar minha vaga
+        Então devo ver uma mensagem confirmando a liberação da vaga do FastPass
+        E não devo mais ver o código QR do meu FastPass
 
-    # Negative Scenarios
-    Scenario: Miss my timeslot without freeing the spot
-        Given it is after my FastPass timeslot end
-        And I did not use my FastPass pass
-        Then I should see the FastPass blocked for 24 hours message
+    # Cenários Negativos
+    Cenário: Perder o horário agendado sem liberar a vaga
+        Dado que o horário do meu FastPass já passou
+        E não utilizei o meu passe FastPass
+        Então devo ver uma mensagem informando que o FastPass está bloqueado por 24 horas

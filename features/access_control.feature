@@ -1,26 +1,28 @@
-Feature: Basic Access Control
-    As the application
-    I want to check if a student has enough balance before allowing them in, and then debiting them
+# language: pt
+Funcionalidade: Controle de acesso básico
+    Como a aplicação
+    Eu quero verificar se um estudante tem saldo suficiente antes de permitir a entrada
+    Para que então eu possa debitá-lo
 
-    Background:
-        Given I am the application
-        And there are students with enough balance
-        And there are students without enough balance
+    Contexto:
+        Dado que sou a aplicação
+        E que existem estudantes com saldo suficiente
+        E que existem estudantes sem saldo suficiente
 
-    # Positive Scenarios
-    Scenario: Debit Student with Balance
-        When I check a student with enough balance
-        Then I should send an allow student message
-        And the student's balance should be a meal lower
-        And the student's statement should show a meal entry
+    # Cenários positivos
+    Cenário: Debitar estudante com saldo
+        Quando verifico um estudante com saldo suficiente
+        Então devo enviar uma mensagem de acesso liberado
+        E o saldo do estudante deve ter uma refeição a menos
+        E o extrato do estudante deve mostrar uma entrada de refeição
 
-    # Negative Scenarios
-    Scenario: Block Student without Balance
-        When I check a student without enough balance
-        Then I should send a block student message
-        And the student's balance should be unchanged
-        And the student's statement should show no entries
+    # Cenários negativos
+    Cenário: Bloquear estudante sem saldo
+        Quando verifico um estudante sem saldo suficiente
+        Então devo enviar uma mensagem de bloqueio de estudante
+        E o saldo do estudante não deve mudar
+        E o extrato do estudante não deve mostrar entradas
 
-    Scenario: Block unregistered students
-        When I check an unregistered student
-        Then I should send an unregistered student message
+    Cenário: Bloquear estudantes não cadastrados
+        Quando verifico um estudante não cadastrado
+        Então devo enviar uma mensagem de estudante não cadastrado
