@@ -1,68 +1,67 @@
-Feature: Public menu page
-    As someone visiting the site
-    I want to see the restaurant menu without logging in
-    So that I can check the food before creating an account
+# language: pt
+Funcionalidade: Cardápio público
+    Como visitante do site
+    Quero consultar o cardápio do restaurante sem entrar no sistema
+    Para conhecer as refeições antes de criar uma conta
 
-    Background:
-        Given I am on the "Cardápio" page
+    Contexto:
+        Dado que estou na página "Cardápio"
 
-    # Positive Scenarios
-    Scenario Outline: See the breakfast menu being served
-        Given today is <weekday> during breakfast time
-        Then I should see the breakfast menu for <weekday>
+    Esquema do Cenário: Consultar o café da manhã durante o serviço
+        Dado que hoje é <dia> durante o horário do café da manhã
+        Então devo ver o cardápio de café da manhã de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: See the lunch menu being served
-        Given today is <weekday> during lunch time
-        Then I should see the lunch menu for <weekday>
+    Esquema do Cenário: Consultar o almoço durante o serviço
+        Dado que hoje é <dia> durante o horário do almoço
+        Então devo ver o cardápio de almoço de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: See the dinner menu being served
-        Given today is <weekday> during dinner time
-        Then I should see the dinner menu for <weekday>
+    Esquema do Cenário: Consultar a janta durante o serviço
+        Dado que hoje é <dia> durante o horário do jantar
+        Então devo ver o cardápio de jantar de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: See another day of the week
-        When I choose <weekday> from "cardapio-weekday"
-        Then I should see all menus for <weekday>
+    Esquema do Cenário: Consultar o cardápio de outro dia
+        Quando seleciono <dia> no campo "cardapio-weekday" e consulto os cardápios
+        Então devo ver todos os cardápios de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    # Negative Scenarios
-    Scenario: Open the page while no meal is being served
-        Then I should see a no current meal message
+    Cenário: Abrir a página quando nenhuma refeição está sendo servida
+        Então devo ver o aviso de que nenhuma refeição está sendo servida
