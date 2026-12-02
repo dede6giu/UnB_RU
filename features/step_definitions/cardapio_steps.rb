@@ -22,15 +22,11 @@ Dado(/^que agora é (.+) (antes do café da manhã|depois do café da manhã e a
     "depois do almoço e antes do jantar" => [ 15, 0 ],
     "depois do jantar" => [ 20, 0 ]
   }.fetch(moment)
-  set_cardapio_time(english_weekday(weekday), hour, minute)
-end
-
-Dado(/^que estou na página "(.+)"$/) do |page_alias|
-  visit path_to(page_alias)
+  set_cardapio_time(weekday, hour, minute)
 end
 
 Dado(/^que sou estudante$/) do
-  step "I am a student"
+  step "que sou um estudante"
 end
 
 Então(/^devo ver o cardápio de (café da manhã|almoço|jantar) de (.+)$/) do |meal, weekday|
