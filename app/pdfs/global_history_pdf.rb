@@ -1,5 +1,12 @@
+##
+# Gera o relatório PDF do histórico global de acessos com Prawn.
+#
+# Recebe os acessos já filtrados e os rótulos dos filtros na inicialização.
+# A renderização não altera o banco de dados.
 class GlobalHistoryPdf
+  # Diretório com as fontes DejaVu usadas para acentos e caracteres especiais.
   FONTS = Rails.root.join("vendor/fonts")
+  # Cabeçalho da tabela de acessos, na ordem das colunas exibidas.
   HEADERS = [ "Data e hora", "Matrícula", "Estudante", "Restaurante",
               "Catraca", "Status", "Motivo" ].freeze
 

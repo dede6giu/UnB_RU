@@ -1,3 +1,8 @@
+##
+# Histórico global de acessos (`GET /admin/history`), disponível só para administradores.
+#
+# Exige login de admin em todas as ações. Lista os acessos com filtros opcionais de
+# restaurante, catraca e data, em HTML ou como relatório PDF. Não altera o banco.
 class GlobalHistoriesController < ApplicationController
   layout "admin"
   before_action :exigir_admin
