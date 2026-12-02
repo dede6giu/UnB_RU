@@ -1,5 +1,6 @@
 # Funções auxiliadores para as views do AccessPoints
 module AccessPointsHelper
+  # Para cada modo de operação da catraca, o texto do badge e a classe de tema do CSS.
   TURNSTILE_STATUS = {
     "Ativa" => [ "Pronta", "theme-success" ],
     "Inativa" => [ "Inativa", "theme-danger" ],

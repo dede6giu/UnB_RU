@@ -1,11 +1,25 @@
+# Tela do admin para configurar os horários dos turnos (café, almoço e jantar).
+# Todas as ações exigem um admin logado.
 class AdminShiftsController < ApplicationController
   layout "admin"
   before_action :exigir_admin
 
+  ##
+  # GET /admin/shifts
+  #
+  # Mostra o formulário com os três turnos, já salvos ou ainda vazios.
+  # Não altera o banco.
   def show
     load_shifts
   end
 
+  ##
+  # PATCH /admin/shifts
+  #
+  # Recebe em `params[:shifts]` o início e o fim de cada turno.
+  # Salva todos os turnos preenchidos numa única transação e volta para a tela com aviso de sucesso.
+  # Se algum horário for inválido ou houver sobreposição, não salva nenhum e
+  # mostra o formulário de novo com status 422.
   def update
     load_shifts
     shifts_to_save = configured_shifts
