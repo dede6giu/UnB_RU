@@ -19,7 +19,7 @@ module AccessPointsHelper
   ##
   # Recebe um restaurante e retorna uma string no formato:
   #   "NOME - CAMPUS"
-  def restaurant_label(restaurant)
+  def restaurant_campus_label(restaurant)
     "#{restaurant.name} - #{restaurant.campus}"
   end
 end

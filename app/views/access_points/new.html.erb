@@ -43,7 +43,7 @@
                 <label class="d-flex align-items-center gap-3 p-4 border rounded-3" for="restaurant-<%= restaurant.id %>">
                   <input type="radio" class="form-check-input mt-0" name="restaurant_choice"
                          id="restaurant-<%= restaurant.id %>" value="<%= restaurant.id %>"
-                         data-label="<%= restaurant_label(restaurant) %>"
+                         data-label="<%= restaurant_campus_label(restaurant) %>"
                          data-access-point-target="restaurantInput"
                          data-action="change->access-point#sync"
                          <%= "checked" if restaurant == selected_restaurant %>>
@@ -111,7 +111,7 @@
             <div class="p-3 mb-3 bg-1 rounded-3">
               <div class="fs-xs fg-3">Restaurante</div>
               <div class="fw-medium" data-access-point-target="summaryRestaurant">
-                <%= selected_restaurant ? restaurant_label(selected_restaurant) : "Nenhuma selecionada" %>
+                <%= selected_restaurant ? restaurant_campus_label(selected_restaurant) : "Nenhuma selecionada" %>
               </div>
             </div>
 
