@@ -48,14 +48,22 @@ class StatementsController < ApplicationController
   # Não recebe argumentos (usa `@transactions` e `params[:page]`). Define as variáveis da view; não altera
   # o banco. Um número de página inválido vira a página mais próxima (entre 1 e a última).
   def prepare_page
-    @spent_cents = @transactions.spent_cents
-    @meals_count = @transactions.meals_count
-    @recharged_cents = @transactions.recharged_cents
-
+    prepare_totals
     @total_pages = @transactions.total_pages
     @page = params[:page].to_s.to_i.clamp(1, @total_pages)
     @page_transactions = @transactions.page(@page).includes(access: [ :shift, :restaurant, :turnstile ])
     @restaurants = Restaurant.order(:name)
+  end
+
+  ##
+  # Totais dos cards do extrato: quanto gastou, quantas refeições e quanto recarregou no filtro.
+  #
+  # Não recebe argumentos (usa `@transactions`). Define `@spent_cents`, `@meals_count` e
+  # `@recharged_cents`; não altera o banco.
+  def prepare_totals
+    @spent_cents = @transactions.spent_cents
+    @meals_count = @transactions.meals_count
+    @recharged_cents = @transactions.recharged_cents
   end
 
   # o PDF leva todos os lançamentos do filtro, não só os da página
