@@ -1,106 +1,107 @@
-Feature: Widget of the menu of the current meal
-    As a student
-    I want to see the menu of the next (or current) meal, with the standard, ovo-lacto-vegetarian and strict vegetarian options
+# language: pt
+Funcionalidade: Widget do cardápio no portal do estudante
+    Como estudante
+    Quero ver o cardápio da refeição atual ou da próxima
+    Para consultar as opções padrão, ovolactovegetarianas e vegetarianas estritas
 
-    Background:
-        Given I am a student
-        And I am on the "Portal do Estudante" page
+    Contexto:
+        Dado que sou estudante
+        E que estou na página "Portal do Estudante"
 
-    # Positive Scenarios
-    Scenario Outline: Current meal (breakfast)
-        Given it is <weekday> during breakfast time
-        Then I should see the breakfast menu for <weekday>
+    Esquema do Cenário: Refeição atual — café da manhã
+        Dado que agora é <dia> durante o horário do café da manhã
+        Então devo ver o cardápio de café da manhã de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: Current meal (lunch)
-        Given it is <weekday> during lunch time
-        Then I should see the lunch menu for <weekday>
+    Esquema do Cenário: Refeição atual — almoço
+        Dado que agora é <dia> durante o horário do almoço
+        Então devo ver o cardápio de almoço de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: Current meal (dinner)
-        Given it is <weekday> during dinner time
-        Then I should see the dinner menu for <weekday>
+    Esquema do Cenário: Refeição atual — jantar
+        Dado que agora é <dia> durante o horário do jantar
+        Então devo ver o cardápio de jantar de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: No meal being served (before breakfast)
-        Given it is <weekday> before breakfast time
-        Then I should see the lunch menu for <weekday>
+    Esquema do Cenário: Próxima refeição antes do café da manhã
+        Dado que agora é <dia> antes do café da manhã
+        Então devo ver o cardápio de almoço de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: No meal being served (breakfast to lunch)
-        Given it is <weekday> after breakfast time and before lunch time
-        Then I should see the lunch menu for <weekday>
+    Esquema do Cenário: Próxima refeição entre o café da manhã e o almoço
+        Dado que agora é <dia> depois do café da manhã e antes do almoço
+        Então devo ver o cardápio de almoço de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: No meal being served (lunch to dinner)
-        Given it is <weekday> after lunch time and before dinner time
-        Then I should see the dinner menu for <weekday>
+    Esquema do Cenário: Próxima refeição entre o almoço e o jantar
+        Dado que agora é <dia> depois do almoço e antes do jantar
+        Então devo ver o cardápio de jantar de <dia>
 
-        Examples:
-            | weekday   |
-            | Sunday    |
-            | Monday    |
-            | Tuesday   |
-            | Wednesday |
-            | Thursday  |
-            | Friday    |
-            | Saturday  |
+        Exemplos:
+            | dia           |
+            | Domingo       |
+            | Segunda-feira |
+            | Terça-feira   |
+            | Quarta-feira  |
+            | Quinta-feira  |
+            | Sexta-feira   |
+            | Sábado        |
 
-    Scenario Outline: No meal being served (after dinner)
-        Given it is <weekday> after dinner time
-        Then I should see the breakfast menu for <tomorrow>
+    Esquema do Cenário: Café da manhã do dia seguinte após o jantar
+        Dado que agora é <dia> depois do jantar
+        Então devo ver o cardápio de café da manhã de <amanhã>
 
-        Examples:
-            | weekday   | tomorrow  |
-            | Sunday    | Monday    |
-            | Monday    | Tuesday   |
-            | Tuesday   | Wednesday |
-            | Wednesday | Thursday  |
-            | Thursday  | Friday    |
-            | Friday    | Saturday  |
-            | Saturday  | Sunday    |
+        Exemplos:
+            | dia           | amanhã        |
+            | Domingo       | Segunda-feira |
+            | Segunda-feira | Terça-feira   |
+            | Terça-feira   | Quarta-feira  |
+            | Quarta-feira  | Quinta-feira  |
+            | Quinta-feira  | Sexta-feira   |
+            | Sexta-feira   | Sábado        |
+            | Sábado        | Domingo       |
