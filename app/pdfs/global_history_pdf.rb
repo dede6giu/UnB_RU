@@ -1,5 +1,7 @@
 class GlobalHistoryPdf
   FONTS = Rails.root.join("vendor/fonts")
+  HEADERS = [ "Data e hora", "Matrícula", "Estudante", "Restaurante",
+              "Catraca", "Status", "Motivo" ].freeze
 
   ##
   # Guarda os acessos já filtrados e os rótulos dos filtros para a geração do PDF.
@@ -69,21 +71,47 @@ class GlobalHistoryPdf
   # Não recebe argumentos (usa `@accesses`). Retorna um array de arrays de strings.
   # Não altera o banco de dados.
   def rows
-    linhas = [ [ "Data e hora", "Matrícula", "Estudante", "Restaurante",
-                 "Catraca", "Status", "Motivo" ] ]
+    [ HEADERS ] + @accesses.map { |access| access_row(access) }
+  end
 
-    @accesses.each do |access|
-      linhas << [
-        access.created_at.strftime("%d/%m/%Y %H:%M:%S"),
-        access.registration,
-        access.student&.account&.name || "Não cadastrado",
-        access.restaurant.name,
-        access.turnstile.name,
-        access.status == "allowed" ? "Liberado" : "Bloqueado",
-        access.reason.presence || "—"
-      ]
-    end
+  ##
+  # Monta uma linha da tabela com os dados de um acesso.
+  #
+  # Recebe um `Access`. Retorna um array de strings na ordem dos cabeçalhos.
+  # Não altera o banco de dados.
+  def access_row(access)
+    [
+      access.created_at.strftime("%d/%m/%Y %H:%M:%S"),
+      access.registration,
+      student_name(access),
+      access.restaurant.name,
+      access.turnstile.name,
+      status_label(access),
+      reason_label(access)
+    ]
+  end
 
-    linhas
+  ##
+  # Retorna o nome do estudante associado ao acesso, ou um rótulo para acessos sem cadastro.
+  #
+  # Recebe um `Access`. Retorna uma String. Não altera o banco de dados.
+  def student_name(access)
+    access.student&.account&.name || "Não cadastrado"
+  end
+
+  ##
+  # Traduz o status do acesso para o rótulo exibido no PDF.
+  #
+  # Recebe um `Access`. Retorna "Liberado" ou "Bloqueado". Não altera o banco de dados.
+  def status_label(access)
+    access.status == "allowed" ? "Liberado" : "Bloqueado"
+  end
+
+  ##
+  # Retorna o motivo do bloqueio ou um traço quando o acesso foi liberado.
+  #
+  # Recebe um `Access`. Retorna uma String. Não altera o banco de dados.
+  def reason_label(access)
+    access.reason.presence || "—"
   end
 end
