@@ -15,7 +15,7 @@
 
     <meta
       name="description"
-      content="Documentation for the Shift class"
+      content="class Shift: Turno de uma refeição (café, almoço ou jantar), com o horário de início e de fim, configurado pelo admin. Os turnos não podem se sobrepor."
     >
 
 
@@ -28,10 +28,7 @@
 
 
 
-    <meta
-      property="og:description"
-      content="Documentation for Shift class - API reference and code examples"
-    >
+    <meta property="og:description" content="Turno de uma refeição (café, almoço ou jantar), com o horário de início e de fim, configurado pelo admin. Os turnos não podem se sobrepor.">
 
 
 
@@ -43,10 +40,7 @@
 
 
 
-    <meta
-      name="twitter:description"
-      content="Documentation for Shift class - API reference and code examples"
-    >
+    <meta name="twitter:description" content="Turno de uma refeição (café, almoço ou jantar), com o horário de início e de fim, configurado pelo admin. Os turnos não podem se sobrepor.">
 
 
 
@@ -483,32 +477,26 @@
   
 
   
-
-
   <div class="nav-section">
     <details class="nav-section-collapsible" open>
       <summary class="nav-section-header">
         <span class="nav-section-icon">
-          <svg><use href="#icon-instance-methods"></use></svg>
+          <svg><use href="#icon-class-methods"></use></svg>
         </span>
-        <span class="nav-section-title">Instance Methods</span>
+        <span class="nav-section-title">Class Methods</span>
         <span class="nav-section-chevron">
           <svg><use href="#icon-chevron"></use></svg>
         </span>
       </summary>
       <ul class="nav-list" role="directory">
 
-        <li ><a href="#method-i-end_must_follow_start">end_must_follow_start</a></li>
-
-        <li ><a href="#method-i-must_not_overlap_another_shift">must_not_overlap_another_shift</a></li>
-
-        <li ><a href="#method-i-time_values_must_be_valid">time_values_must_be_valid</a></li>
-
-        <li ><a href="#method-i-valid_time-3F">valid_time?</a></li>
+        <li ><a href="#method-c-at">at</a></li>
 
       </ul>
     </details>
   </div>
+
+
 
 
   <div id="classindex-section" class="nav-section">
@@ -523,7 +511,7 @@
       </span>
     </summary>
 
-    <ul class="link-list nav-list"><li><code><a href="./Access.html">Access</a></code></li><li><code><a href="./AccessControlController.html">AccessControlController</a></code></li><li><code><a href="./AccessControlHelper.html">AccessControlHelper</a></code></li><li><code><a href="./AccessPointsController.html">AccessPointsController</a></code></li><li><code><a href="./AccessPointsHelper.html">AccessPointsHelper</a></code></li><li><code><a href="./Account.html">Account</a></code></li><li><code><a href="./AdminSessionsController.html">AdminSessionsController</a></code></li><li><code><a href="./AdminSessionsHelper.html">AdminSessionsHelper</a></code></li><li><code><a href="./AdminShiftsController.html">AdminShiftsController</a></code></li><li><code><a href="./ApplicationController.html">ApplicationController</a></code></li><li><code><a href="./ApplicationHelper.html">ApplicationHelper</a></code></li><li><code><a href="./ApplicationJob.html">ApplicationJob</a></code></li><li><code><a href="./ApplicationMailer.html">ApplicationMailer</a></code></li><li><code><a href="./ApplicationRecord.html">ApplicationRecord</a></code></li><li><code><a href="./CreditCard.html">CreditCard</a></code></li><li><code><a href="./GlobalHistoriesController.html">GlobalHistoriesController</a></code></li><li><code><a href="./GlobalHistoryPdf.html">GlobalHistoryPdf</a></code></li><li><code><a href="./HomeController.html">HomeController</a></code></li><li><code><a href="./MenuCatalog.html">MenuCatalog</a></code></li><li><code><a href="./MenusController.html">MenusController</a></code></li><li><code><a href="./OperatorSessionsController.html">OperatorSessionsController</a></code></li><li><code><a href="./OperatorSessionsHelper.html">OperatorSessionsHelper</a></code></li><li><code><a href="./Recharge.html">Recharge</a></code></li><li><code><a href="./RechargesController.html">RechargesController</a></code></li><li><code><a href="./Restaurant.html">Restaurant</a></code></li><li><code><a href="./RestaurantsController.html">RestaurantsController</a></code></li><li><code><a href="./RestaurantsHelper.html">RestaurantsHelper</a></code></li><li><code><a href="./Shift.html">Shift</a></code></li><li><code><a href="./StatementPdf.html">StatementPdf</a></code></li><li><code><a href="./StatementsController.html">StatementsController</a></code></li><li><code><a href="./StatementsHelper.html">StatementsHelper</a></code></li><li><code><a href="./Student.html">Student</a></code></li><li><code><a href="./StudentAuthentication.html">StudentAuthentication</a></code></li><li><code><a href="./StudentPortalController.html">StudentPortalController</a></code></li><li><code><a href="./StudentPortalHelper.html">StudentPortalHelper</a></code></li><li><code><a href="./StudentSessionsController.html">StudentSessionsController</a></code></li><li><code><a href="./StudentSessionsHelper.html">StudentSessionsHelper</a></code></li><li><code><a href="./Transaction.html">Transaction</a></code></li><li><code><a href="./Turnstile.html">Turnstile</a></code></li><li><code><a href="./TurnstilesController.html">TurnstilesController</a></code></li><li><code><a href="./TurnstilesHelper.html">TurnstilesHelper</a></code></li></ul>
+    <ul class="link-list nav-list"><li><code><a href="./Access.html">Access</a></code></li><li><code><a href="./AccessControlController.html">AccessControlController</a></code></li><li><code><a href="./AccessControlHelper.html">AccessControlHelper</a></code></li><li><code><a href="./AccessPointsController.html">AccessPointsController</a></code></li><li><code><a href="./AccessPointsHelper.html">AccessPointsHelper</a></code></li><li><code><a href="./Account.html">Account</a></code></li><li><code><a href="./AdminAuthentication.html">AdminAuthentication</a></code></li><li><code><a href="./AdminSessionsController.html">AdminSessionsController</a></code></li><li><code><a href="./AdminSessionsHelper.html">AdminSessionsHelper</a></code></li><li><code><a href="./AdminShiftsController.html">AdminShiftsController</a></code></li><li><code><a href="./ApplicationController.html">ApplicationController</a></code></li><li><code><a href="./ApplicationHelper.html">ApplicationHelper</a></code></li><li><code><a href="./ApplicationRecord.html">ApplicationRecord</a></code></li><li><code><a href="./Authentication.html">Authentication</a></code></li><li><code><a href="./CreditCard.html">CreditCard</a></code></li><li><code><a href="./FastPassCycle.html">FastPassCycle</a></code></li><li><code><a href="./FastPassEnrollment.html">FastPassEnrollment</a></code></li><li><code><a href="./FastPassRaffle.html">FastPassRaffle</a></code></li><li><code><a href="./FastPassSetting.html">FastPassSetting</a></code></li><li><code><a href="./FastpassController.html">FastpassController</a></code></li><li><code><a href="./FastpassHelper.html">FastpassHelper</a></code></li><li><code><a href="./FastpassQuotasController.html">FastpassQuotasController</a></code></li><li><code><a href="./GlobalHistoriesController.html">GlobalHistoriesController</a></code></li><li><code><a href="./GlobalHistoryPdf.html">GlobalHistoryPdf</a></code></li><li><code><a href="./HomeController.html">HomeController</a></code></li><li><code><a href="./MenuCatalog.html">MenuCatalog</a></code></li><li><code><a href="./MenusController.html">MenusController</a></code></li><li><code><a href="./Notification.html">Notification</a></code></li><li><code><a href="./OperatorSessionsController.html">OperatorSessionsController</a></code></li><li><code><a href="./OperatorSessionsHelper.html">OperatorSessionsHelper</a></code></li><li><code><a href="./Recharge.html">Recharge</a></code></li><li><code><a href="./RechargesController.html">RechargesController</a></code></li><li><code><a href="./Restaurant.html">Restaurant</a></code></li><li><code><a href="./RestaurantsController.html">RestaurantsController</a></code></li><li><code><a href="./RestaurantsHelper.html">RestaurantsHelper</a></code></li><li><code><a href="./Shift.html">Shift</a></code></li><li><code><a href="./StatementPdf.html">StatementPdf</a></code></li><li><code><a href="./StatementsController.html">StatementsController</a></code></li><li><code><a href="./StatementsHelper.html">StatementsHelper</a></code></li><li><code><a href="./Student.html">Student</a></code></li><li><code><a href="./StudentAuthentication.html">StudentAuthentication</a></code></li><li><code><a href="./StudentPortalController.html">StudentPortalController</a></code></li><li><code><a href="./StudentPortalHelper.html">StudentPortalHelper</a></code></li><li><code><a href="./StudentSessionsController.html">StudentSessionsController</a></code></li><li><code><a href="./StudentSessionsHelper.html">StudentSessionsHelper</a></code></li><li><code><a href="./Timeframe.html">Timeframe</a></code></li><li><code><a href="./Transaction.html">Transaction</a></code></li><li><code><a href="./Turnstile.html">Turnstile</a></code></li><li><code><a href="./TurnstilesController.html">TurnstilesController</a></code></li><li><code><a href="./TurnstilesHelper.html">TurnstilesHelper</a></code></li></ul>
   </details>
 </div>
 
@@ -541,6 +529,8 @@
 
   <section class="description">
     
+<p>Turno de uma refeição (café, almoço ou jantar), com o horário de início e de fim, configurado pelo admin. Os turnos não podem se sobrepor. O acesso guarda o turno em que aconteceu.</p>
+
   </section>
 
 
@@ -561,7 +551,7 @@
 
         <dd>
 
-          
+          <p>Refeições que têm turno.</p>
         </dd>
 
 
@@ -569,7 +559,7 @@
 
         <dd>
 
-          
+          <p>Horário no formato HH:MM, de 00:00 a 23:59.</p>
         </dd>
 
 
@@ -583,28 +573,20 @@
 
 
 
-
-
-
-
-
-
-
-
-     <section id="private-instance-untitled-method-details" class="method-section anchor-link">
+     <section id="public-class-untitled-method-details" class="method-section anchor-link">
        <header>
-         <h3 id="private-instance-untitled-methods"><a href="#private-instance-untitled-methods">Private Instance Methods</a></h3>
+         <h3 id="public-class-untitled-methods"><a href="#public-class-untitled-methods">Public Class Methods</a></h3>
        </header>
 
 
-      <div id="method-i-end_must_follow_start" class="method-detail anchor-link ">
+      <div id="method-c-at" class="method-detail anchor-link ">
         <div class="method-header">
           <div class="method-heading-group">
 
               <div class="method-heading">
-                <a href="#method-i-end_must_follow_start" title="Link to this method">
-                  <span class="method-name">end_must_follow_start</span>
-                  <span class="method-args">()</span>
+                <a href="#method-c-at" title="Link to this method">
+                  <span class="method-name">at</span>
+                  <span class="method-args">(time)</span>
                 </a>
               </div>
 
@@ -622,120 +604,12 @@
         </div>
 
 
-          <div class="method-source-code" id="end_must_follow_start-source">
+          <div class="method-source-code" id="at-source">
             <pre class="ruby"><span class="ruby-comment"># File app/models/shift.rb, line 22</span>
-<span class="ruby-keyword">def</span> <span class="ruby-identifier">end_must_follow_start</span>
-  <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">starts_at</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">ends_at</span>)
-  <span class="ruby-keyword">return</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">starts_at</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">ends_at</span>
-
-  <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">add</span>(<span class="ruby-value">:</span><span class="ruby-value">ends_at</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">deve ser posterior ao início do turno</span><span class="ruby-string">&quot;</span>)
-<span class="ruby-keyword">end</span></pre>
-          </div>
-
-
-
-        <div class="method-description">
-
-
-          
-
-
-        </div>
-
-
-
-
-
-      </div>
-
-
-      <div id="method-i-must_not_overlap_another_shift" class="method-detail anchor-link ">
-        <div class="method-header">
-          <div class="method-heading-group">
-
-              <div class="method-heading">
-                <a href="#method-i-must_not_overlap_another_shift" title="Link to this method">
-                  <span class="method-name">must_not_overlap_another_shift</span>
-                  <span class="method-args">()</span>
-                </a>
-              </div>
-
-
-
-          </div>
-
-
-            <div class="method-controls">
-              <details class="method-source-toggle">
-                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
-              </details>
-            </div>
-
-        </div>
-
-
-          <div class="method-source-code" id="must_not_overlap_another_shift-source">
-            <pre class="ruby"><span class="ruby-comment"># File app/models/shift.rb, line 29</span>
-<span class="ruby-keyword">def</span> <span class="ruby-identifier">must_not_overlap_another_shift</span>
-  <span class="ruby-keyword">return</span> <span class="ruby-keyword">unless</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">starts_at</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">ends_at</span>)
-
-  <span class="ruby-identifier">overlaps</span> = <span class="ruby-keyword">self</span>.<span class="ruby-identifier">class</span>.<span class="ruby-identifier">where</span>.<span class="ruby-identifier">not</span>(<span class="ruby-value">id</span><span class="ruby-value">:</span> <span class="ruby-identifier">id</span>).<span class="ruby-identifier">where</span>.<span class="ruby-identifier">not</span>(<span class="ruby-value">meal_type</span><span class="ruby-value">:</span> <span class="ruby-identifier">meal_type</span>).<span class="ruby-identifier">any?</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">shift</span><span class="ruby-operator">|</span>
-    <span class="ruby-identifier">starts_at</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">shift</span>.<span class="ruby-identifier">ends_at</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">ends_at</span> <span class="ruby-operator">&gt;</span> <span class="ruby-identifier">shift</span>.<span class="ruby-identifier">starts_at</span>
-  <span class="ruby-keyword">end</span>
-  <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">add</span>(<span class="ruby-value">:</span><span class="ruby-value">base</span>, <span class="ruby-string">&quot;</span><span class="ruby-string">O turno não pode se sobrepor a outra refeição.</span><span class="ruby-string">&quot;</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">overlaps</span>
-<span class="ruby-keyword">end</span></pre>
-          </div>
-
-
-
-        <div class="method-description">
-
-
-          
-
-
-        </div>
-
-
-
-
-
-      </div>
-
-
-      <div id="method-i-time_values_must_be_valid" class="method-detail anchor-link ">
-        <div class="method-header">
-          <div class="method-heading-group">
-
-              <div class="method-heading">
-                <a href="#method-i-time_values_must_be_valid" title="Link to this method">
-                  <span class="method-name">time_values_must_be_valid</span>
-                  <span class="method-args">()</span>
-                </a>
-              </div>
-
-
-
-          </div>
-
-
-            <div class="method-controls">
-              <details class="method-source-toggle">
-                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
-              </details>
-            </div>
-
-        </div>
-
-
-          <div class="method-source-code" id="time_values_must_be_valid-source">
-            <pre class="ruby"><span class="ruby-comment"># File app/models/shift.rb, line 13</span>
-<span class="ruby-keyword">def</span> <span class="ruby-identifier">time_values_must_be_valid</span>
-  <span class="ruby-value">%i[</span><span class="ruby-value">starts_at</span> <span class="ruby-value">ends_at</span><span class="ruby-value">]</span>.<span class="ruby-identifier">each</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">attribute</span><span class="ruby-operator">|</span>
-    <span class="ruby-identifier">value</span> = <span class="ruby-identifier">public_send</span>(<span class="ruby-identifier">attribute</span>)
-    <span class="ruby-keyword">next</span> <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">blank?</span> <span class="ruby-operator">||</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">value</span>)
-
-    <span class="ruby-identifier">errors</span>.<span class="ruby-identifier">add</span>(<span class="ruby-identifier">attribute</span>, <span class="ruby-value">:</span><span class="ruby-value">invalid</span>)
+<span class="ruby-keyword">def</span> <span class="ruby-keyword">self</span>.<span class="ruby-identifier">at</span>(<span class="ruby-identifier">time</span>)
+  <span class="ruby-identifier">seconds</span> = <span class="ruby-identifier">time</span>.<span class="ruby-identifier">seconds_since_midnight</span>
+  <span class="ruby-identifier">all</span>.<span class="ruby-identifier">find</span> <span class="ruby-keyword">do</span> <span class="ruby-operator">|</span><span class="ruby-identifier">shift</span><span class="ruby-operator">|</span>
+    <span class="ruby-identifier">shift</span>.<span class="ruby-identifier">starts_at</span>.<span class="ruby-identifier">seconds_since_midnight</span> <span class="ruby-operator">&lt;=</span> <span class="ruby-identifier">seconds</span> <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">seconds</span> <span class="ruby-operator">&lt;</span> <span class="ruby-identifier">shift</span>.<span class="ruby-identifier">ends_at</span>.<span class="ruby-identifier">seconds_since_midnight</span>
   <span class="ruby-keyword">end</span>
 <span class="ruby-keyword">end</span></pre>
           </div>
@@ -745,58 +619,9 @@
         <div class="method-description">
 
 
-          
+          <p>Acha o turno em que um horário cai (o início conta, o fim não).</p>
 
-
-        </div>
-
-
-
-
-
-      </div>
-
-
-      <div id="method-i-valid_time-3F" class="method-detail anchor-link ">
-        <div class="method-header">
-          <div class="method-heading-group">
-
-              <div class="method-heading">
-                <a href="#method-i-valid_time-3F" title="Link to this method">
-                  <span class="method-name">valid_time?</span>
-                  <span class="method-args">(value)</span>
-                </a>
-              </div>
-
-
-
-          </div>
-
-
-            <div class="method-controls">
-              <details class="method-source-toggle">
-                <summary><span class="method-source-icon" aria-hidden="true">{}</span> Source</summary>
-              </details>
-            </div>
-
-        </div>
-
-
-          <div class="method-source-code" id="valid_time-3F-source">
-            <pre class="ruby"><span class="ruby-comment"># File app/models/shift.rb, line 38</span>
-<span class="ruby-keyword">def</span> <span class="ruby-identifier">valid_time?</span>(<span class="ruby-identifier">value</span>)
-  <span class="ruby-keyword">return</span> <span class="ruby-constant">TIME_FORMAT</span>.<span class="ruby-identifier">match?</span>(<span class="ruby-identifier">value</span>) <span class="ruby-keyword">if</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">is_a?</span>(<span class="ruby-constant">String</span>)
-
-  <span class="ruby-identifier">value</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">hour</span>) <span class="ruby-operator">&amp;&amp;</span> <span class="ruby-identifier">value</span>.<span class="ruby-identifier">respond_to?</span>(<span class="ruby-value">:</span><span class="ruby-value">min</span>)
-<span class="ruby-keyword">end</span></pre>
-          </div>
-
-
-
-        <div class="method-description">
-
-
-          
+<p>Recebe um horário (<code>Time</code>). Retorna o <a href="Shift.html"><code>Shift</code></a> daquele horário, ou <code>nil</code> fora dos turnos. Não altera o banco. Os horários do turno vêm com a data 2000-01-01, então compara só a hora do dia.</p>
 
 
         </div>
@@ -809,6 +634,14 @@
 
 
     </section>
+
+
+
+
+
+
+
+
 
 
   </section>

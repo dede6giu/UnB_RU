@@ -1,5 +1,10 @@
+# Registro de uma tentativa de passar na catraca: guarda a matrícula informada, o restaurante,
+# a catraca, o turno e se a entrada foi liberada ou bloqueada (e, se bloqueada, o motivo).
+# Usado no histórico global de acessos.
 class Access < ApplicationRecord
+  # Resultados possíveis da tentativa: liberado ou bloqueado.
   STATUSES = %w[allowed blocked].freeze
+  # Motivos de bloqueio: saldo insuficiente ou matrícula não encontrada.
   REASONS = %w[no_balance not_found].freeze
 
   belongs_to :student, optional: true

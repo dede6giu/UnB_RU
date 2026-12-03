@@ -92,6 +92,12 @@ class AccessPointsController < ApplicationController
 
   before_action :exigir_operador
 
+  ##
+  # `before_action` de #new e #create: carrega os restaurantes com as catracas de cada um,
+  # para a tela de Configuração de Ponto listar as opções.
+  #
+  # Não recebe argumentos. Define `@restaurants`, ordenado por campus e nome, com as catracas
+  # já carregadas. Não altera o banco de dados.
   def load_restaurants
     @restaurants = Restaurant.includes(:turnstiles).order(:campus, :name)
   end
