@@ -81,4 +81,5 @@ cada controller e model deve ficar acima de 90%.
 
 ## Documentação
 
-Features, responsáveis e regras de negócio na [wiki](https://github.com/dede6giu/UnB_RU/wiki).
+Features, responsáveis e regras de negócio na [wiki](https://github.com/dede6giu/UnB_RU/wiki). Uma cópia das páginas
+fica na pasta [`wiki/`](wiki/Home.md).
