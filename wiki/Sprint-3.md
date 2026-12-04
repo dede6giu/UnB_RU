@@ -10,14 +10,6 @@
 | José Antônio Alcântara da Silva de Andrade | 232013031 | **Product Owner** e desenvolvedor |
 | Luca Valderramos Cirino | 211066140 | Desenvolvedor |
 
-### Entrega
-
-| Item | Link |
-| :--- | :--- |
-| Pull Request final | ⟨ ⟩ |
-| Arquivo `.txt` (repositório, nomes e matrículas) | ⟨ ⟩ |
-| Vídeo da apresentação | ⟨ ⟩ |
-
 ## 2. Critérios da Sprint 3
 
 O foco da sprint foi refatorar e documentar o código já entregue, seguindo o Capítulo 9 do ESaaS (Edição 1.2.1), sem mudar o comportamento do sistema.
@@ -311,4 +303,4 @@ Os 22 pontos planejados somam as 4 features que vieram da Sprint 2 (8 pontos), a
 | Anna Luiza | Claude Code, modelo Claude Opus 5.5 (Anthropic) | Tradução das features de login (#162), do FastPass e do histórico da catraca (#168); #144 RSpec do cardápio; #121 e #141 RDoc do cardápio, da conta e do portal do estudante; levantamento das métricas desta página | Nos testes, usei a IA no modo de dicas: ela apontava o que faltava cobrir e fazia perguntas, e eu escrevia os specs.<br>Na documentação, a IA redigiu os comentários RDoc a partir do código, e eu revisei cada um conferindo as quatro perguntas do enunciado.<br>As métricas de antes e depois foram medidas rodando as ferramentas no código da Sprint 2 e no da Sprint 3.<br>Só enviei as mudanças depois de rodar RSpec, RuboCop e `rdoc -C`. |
 | Gustavo Henrique | Codex, modelo GPT-6 (OpenAI) | Tradução das features de cardápio; teste de rotas do AdminShiftsController; documentação RDoc do MenusController e do AdminShiftsController | Utilizei a IA como ferramenta de apoio em tarefas pontuais, como revisão de traduções, organização dos testes e elaboração de comentários RDoc. As decisões de implementação e as alterações realizadas foram avaliadas por mim, buscando garantir que estivessem de acordo com as regras e o funcionamento do projeto. Também executei os testes RSpec para validar as alterações antes de mantê-las. |
 | José Antônio | — | — | Não utilizei IA neste projeto. |
-| Luca Cirino | ⟨ ⟩ | ⟨ ⟩ | ⟨ ⟩ |
+| Luca Cirino | Gemini 3.8 Flash e Gemini Pro (Google) e Github Copilot | #38 Histórico global de acessos, #39 Exportação do histórico global em PDF, refatoração e RDoc do `GlobalHistoryPdf` e tradução das features | Continuei usando a IA como tutora, passei a ela as features e as regras de negócio do histórico global e a usei para planejar o trabalho em etapas, cada uma com seus testes de RSpec e Cucumber, e para depurar erros.<br>Na refatoração, o flog apontou o `GlobalHistoryPdf#rows` com 23,2; com a ajuda da IA separei partes dele em métodos menores.<br>Na documentação, a IA ajudou a redigir os comentários RDoc, que eu revisei e conferi com `rdoc -C`.<br>Conferi que os cenários continuavam passando e só enviei as mudanças depois de rodar RSpec, Cucumber e RuboCop.  Utilizei, também, o GitHub copilot para a revisão das minhas Pull Requests.|
