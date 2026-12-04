@@ -15,20 +15,20 @@ Sistema do Restaurante Universitário da UnB. Projeto do Grupo 7 de Engenharia d
 
 Precisa de Ruby 3.4.10, Bundler e SQLite 3.
 
-```
+```bash
 bundle install
 bin/rails db:prepare
 bin/rails server
 ```
 
-O app abre em http://localhost:3000. Para usar outra porta: `bin/rails server -p 3001`.
+O app abre em http://localhost:3000. Para usar outra porta: `bin/rails server -p 3000`.
 
 ## Como usar
 
 Operador e admin não se cadastram pela tela. As contas são criadas pelo terminal, com matrícula de 7 dígitos
 e senha de 8 caracteres ou mais:
 
-```
+```bash
 bin/rails runner 'Account.create!(user: "1000000", password: "senha123", name: "Admin", role: "admin")'
 bin/rails runner 'Account.create!(user: "2000000", password: "senha123", name: "Operador", role: "operator")'
 ```
@@ -47,18 +47,20 @@ porque o operador só escolhe catracas que o admin já criou:
 4. **Catraca:** é a máquina física, então não tem tela no sistema. Para simular o estudante passando, rode no
    terminal com a matrícula dele:
 
-   ```
+   ```bash
    curl -X POST localhost:3000/access_control/check -d registration=241012345
    ```
 
    Se tiver saldo, aparece "Acesso Liberado" e a refeição (R$ 4,50) sai do saldo e entra no extrato.
+   Pode-se também enviar uma matrícula pela tela do operador, no Terminal de Acesso. As devidas verificações
+   (matrícula correta, saldo, etc.) são realizadas.
 
 Os logins de estudante, operador e admin são independentes, então dá para estar com os três abertos no mesmo
-navegador. Ainda não há logout.
+navegador.
 
 ## Testes
 
-```
+```bash
 bin/rails db:test:prepare
 bundle exec rspec
 bundle exec cucumber --no-strict
@@ -69,16 +71,26 @@ Os mesmos comandos rodam no CI em todo pull request.
 
 ## Métricas
 
-```
+```bash
 bundle exec rubycritic app lib --no-browser
 ```
 
 O relatório fica em `tmp/rubycritic/overview.html`. A nota de complexidade de cada método (flog) deve ficar
-abaixo de 20. Para ver só no terminal: `bundle exec rubycritic app lib --no-browser --format console`.
+abaixo de 20. Para ver, use no terminal: `bundle exec rubycritic app lib --no-browser --format console`.
 
 A cobertura dos testes sai junto com o `bundle exec rspec`: o relatório fica em `coverage/index.html`, e
 cada controller e model deve ficar acima de 90%.
 
 ## Documentação
 
-Features, responsáveis e regras de negócio na [wiki](https://github.com/dede6giu/UnB_RU/wiki).
+Features, responsáveis e regras de negócio na [wiki](https://github.com/dede6giu/UnB_RU/wiki). Uma cópia das páginas
+fica na pasta `wiki/`.
+
+Para obter a documentação do código (gerada via `rdoc`), vá para o diretório `doc/` ou atualize-a executando o seguinte comando:
+
+```bash
+bundle exec rdoc app/
+```
+
+Indenpendente do método de escolha, ela estará disponível em `doc/index.html`, basta utilizar algum navegador de 
+internet para acessar a documentação.
